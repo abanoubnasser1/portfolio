@@ -1,6 +1,5 @@
 import Hero from "@/components/hero/Hero";
 import Navbar from "@/components/layout/Navbar";
-import ScrollBlurText from "@/components/text/ScrollBlurText";
 import Projects from "@/components/projects/Projects";
 import About from "@/components/about/About";
 import Contact from "@/components/contact/Contact";
@@ -15,15 +14,6 @@ export default function Home() {
       <Hero />
       <Navbar home />
       <About />
-
-      <section className="font-syne font-semibold mx-auto w-full flex justify-center max-w-[1700px] py-20 md:px-30">
-        <ScrollBlurText
-          start="start 0.8"
-          end="start 0.3"
-          text="Specializing in branding, packaging, and websites that help businesses build recognition and lasting impact."
-          className="max-w-4xl text-4xl font-medium leading-[1.15] tracking-tight text-white text-center md:text-5xl"
-        />
-      </section>
       <Projects />
       <Services />
       <StackingProcess />
