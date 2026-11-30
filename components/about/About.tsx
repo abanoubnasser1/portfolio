@@ -1,10 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import ScrollBlurText from "@/components/text/ScrollBlurText";
+import ScrollBlurText, { type ScrollBlurItem } from "@/components/text/ScrollBlurText";
 import DownloadCVButton from "@/components/about/DownloadCVButton";
 
 const yearsDesigning = new Date().getFullYear() - 2019;
+
+// Splits a sentence into blur-reveal words; text wrapped in *…* is highlighted.
+function toWords(sentence: string): ScrollBlurItem[] {
+  let highlight = false;
+  return sentence.split(" ").map((raw) => {
+    const opens = raw.startsWith("*");
+    const closes = raw.endsWith("*") || raw.endsWith("*.");
+    if (opens) highlight = true;
+    const word = { type: "word" as const, content: raw.replace(/\*/g, ""), className: highlight ? "text-white" : undefined };
+    if (closes) highlight = false;
+    return word;
+  });
+}
 
 const stats = [
   { value: `${yearsDesigning}+`, label: "Years designing" },
@@ -28,22 +41,25 @@ export default function About() {
             />
 
             <div className="mt-8 max-w-xl space-y-5 text-base leading-relaxed text-zinc-400 sm:text-lg">
-              <p>
-                I&apos;m Abanoub, a brand designer since 2019 and a{" "}
-                <span className="text-white">Computer &amp; Control Systems engineer</span>.
-              </p>
-              <p>
-                That mix shapes how I work: identities built on research and clear
-                systems, and websites I design <em className="not-italic text-white">and</em>{" "}
-                build myself, so your brand looks the same on a shelf, a screen and a sign.
-              </p>
+              <ScrollBlurText
+                items={toWords("I'm Abanoub, a brand designer since 2019 and a *Computer & Control Systems engineer.*")}
+                start="start 0.9"
+                end="start 0.55"
+              />
+              <ScrollBlurText
+                items={toWords(
+                  "That mix shapes how I work: identities built on research and clear systems, and websites I design *and* build myself, so your brand looks the same on a shelf, a screen and a sign.",
+                )}
+                start="start 0.9"
+                end="start 0.5"
+              />
             </div>
 
             <dl className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-y border-white/10 py-8 sm:gap-8">
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-syne text-[clamp(1.9rem,4vw,3rem)] font-bold leading-none text-white">
+                  <dd className="font-[family-name:var(--font-geist)] text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold leading-none tracking-[-0.04em] text-white tabular-nums">
                     {s.value}
                   </dd>
                   <dd aria-hidden className="mt-2 text-[11px] uppercase tracking-[0.2em] text-zinc-500">

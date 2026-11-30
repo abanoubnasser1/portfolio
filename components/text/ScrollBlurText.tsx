@@ -27,7 +27,7 @@ function RevealWrapper({ progress, range, children, className = "" }: RevealWrap
 }
 
 export type ScrollBlurItem =
-  | { type: "word"; content: string }
+  | { type: "word"; content: string; className?: string }
   | {
       type: "image";
       src: string;
@@ -119,7 +119,7 @@ export default function ScrollBlurText({
         }
 
         return (
-          <RevealWrapper key={`word-${i}-${item.content}`} progress={scrollYProgress} range={range}>
+          <RevealWrapper key={`word-${i}-${item.content}`} progress={scrollYProgress} range={range} className={item.className}>
             {item.content}
             {!isLast && "\u00A0"}
           </RevealWrapper>
