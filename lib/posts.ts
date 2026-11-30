@@ -16,6 +16,7 @@ export const posts: BlogPost[] = [
       "A strong identity isn't just a logo — it's the foundation of how your business is remembered.",
     date: "2026-08-01",
     readTime: "4 min read",
+    coverImage: "/images/blog/brand-identity/cover.webp",
     content: `
 Most people think branding begins and ends with a logo. While a logo is undoubtedly important, it represents only a small part of what a brand truly is. A brand identity is the complete visual and emotional system that shapes how people recognize, remember, and trust your business. It influences first impressions, customer loyalty, and even purchasing decisions long before anyone experiences your product or service.
 
@@ -232,6 +233,7 @@ It's one of the most valuable investments your business can make.
       "Color is one of the fastest ways a brand communicates — here's how to choose a palette that actually works for your business.",
     date: "2026-08-05",
     readTime: "5 min read",
+    coverImage: "/images/blog/brand-colors/cover.webp",
     content: `
 Color is often the very first thing people notice about a brand, long before they read a single word. A well-chosen palette can make a business feel trustworthy, energetic, luxurious, or approachable within a fraction of a second. Yet many businesses pick their brand colors based on personal preference alone, without considering what those colors actually communicate to their audience.
 
@@ -351,6 +353,7 @@ Colors alone won't build a brand. But the wrong colors can quietly work against 
       "Trends fade fast, but some logos last for decades. Here's what separates a timeless mark from a temporary one.",
     date: "2026-08-10",
     readTime: "4 min read",
+    coverImage: "/images/blog/timeless-logo/cover.webp",
     content: `
 Some logos still look relevant decades after they were designed, while others feel outdated within just a few years. The difference rarely comes down to talent alone — it comes down to a set of principles that consistently separate lasting marks from temporary ones.
 
@@ -446,6 +449,7 @@ Designing for longevity means designing for principles that don't expire — bec
       "Many business owners use these words interchangeably, but understanding the difference can completely change how you invest in your business.",
     date: "2026-08-15",
     readTime: "4 min read",
+    coverImage: "/images/blog/logo-vs-brand/cover.webp",
     content: `
 "I need a brand" and "I need a logo" are two phrases that get used interchangeably all the time, but they describe two very different things. Understanding the difference isn't just a matter of semantics — it directly affects how a business should invest its time, budget, and attention.
 

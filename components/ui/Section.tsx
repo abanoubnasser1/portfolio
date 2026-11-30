@@ -5,6 +5,7 @@ interface SectionProps {
   children: ReactNode;
   className?: string;
   center?: boolean;
+  fullHeight?: boolean;
 }
 
 export default function Section({
@@ -12,11 +13,12 @@ export default function Section({
   children,
   className = "",
   center = true,
+  fullHeight = true,
 }: SectionProps) {
   return (
     <section
       id={id}
-      className={`relative min-h-screen flex ${center ? "items-center" : "items-start"} ${className}`}
+      className={`relative ${fullHeight ? "min-h-screen" : ""} flex ${center ? "items-center" : "items-start"} ${className}`}
     >
       {children}
     </section>

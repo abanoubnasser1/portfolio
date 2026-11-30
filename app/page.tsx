@@ -21,15 +21,16 @@ export default function Home() {
       <Navbar />
       <About />
 
-           <section id="about" className="font-syne font-semibold mx-auto w-full flex justify-center max-w-[1700px] py-20 md:px-30">
+      <section className="font-syne font-semibold mx-auto w-full flex justify-center max-w-[1700px] py-20 md:px-30">
         <ScrollBlurText
           start="start 0.8"
           end="start 0.3"
-          text="Specializing in branding, logo design, packaging, and visual identity systems that help businesses build recognition and lasting impact."
+          text="Specializing in branding, packaging, and websites that help businesses build recognition and lasting impact."
           className="max-w-4xl text-4xl font-medium leading-[1.15] tracking-tight text-white text-center md:text-5xl"
         />
       </section>
       <Projects />
+      <Services />
       <StackingProcess />
       <Testimonials />
       <LogoMarquee />

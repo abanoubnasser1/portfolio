@@ -1,28 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { projects as allProjects } from "@/lib/projects";
 
-function shuffle<T>(array: T[]): T[] {
-  const result = [...array];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
+// Shown in the order of lib/projects.ts, so the strongest work leads.
+const orderedProjects = allProjects;
 
 export default function Projects() {
-  const [orderedProjects, setOrderedProjects] = useState(allProjects);
-  
   const [showAll, setShowAll] = useState(false);
-
-  useEffect(() => {
-    setOrderedProjects(shuffle(allProjects));
-  }, []);
 
   const visibleProjects = showAll ? orderedProjects : orderedProjects.slice(0, 4);
   const hasMore = allProjects.length > 4;

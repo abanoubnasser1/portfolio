@@ -162,7 +162,7 @@ export const projects: Project[] = [
   },
   {
     slug: "Zelal-HomeDecorAndFurniture",
-    tags: ["Branding", "Coffee", "Packaging"],
+    tags: ["Branding", "Home Decor", "Furniture"],
     title: "Zelal - Home Decor & Furniture",
     behanceHref: "https://www.behance.net/gallery/205401425/Zelal-Branding",
     image: "/projects/zelal image.png",

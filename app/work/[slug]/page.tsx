@@ -22,8 +22,9 @@ export async function generateMetadata({
   if (!project) return {};
 
   return {
-    title: project.title,
+    title: `${project.title} — Brand Identity Case Study`,
     description: project.description,
+    alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       title: `${project.title} | Abanoub Nasser`,
       description: project.description,
