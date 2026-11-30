@@ -7,8 +7,15 @@ export type GoogleFormConfig = {
 };
 
 export const googleForms: Record<"questionnaire" | "quote" | "contact", GoogleFormConfig> = {
-  // Fill from setupContactForm() in scripts/google-form-setup.gs.
-  contact: { action: "", entries: {} },
+  contact: {
+    action:
+      "https://docs.google.com/forms/d/e/1FAIpQLSfT8yQOUesIdx-eGHgPRoDLfXGyrzLlOJ8MyXPxG1gHqv6U1Q/formResponse",
+    entries: {
+      name: "entry.1512364692",
+      email: "entry.1475561897",
+      message: "entry.1107452620",
+    },
+  },
   questionnaire: {
     action:
       "https://docs.google.com/forms/d/e/1FAIpQLScUsFim_dHXUSaTeIrVzoaIgSFRHKbv0-C9mFh26um2c3MQFg/formResponse",
