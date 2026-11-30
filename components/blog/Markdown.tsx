@@ -62,7 +62,15 @@ export default function Markdown({ content }: MarkdownProps) {
 img: ({ src, alt }) => (
   <span className="my-8 block overflow-hidden rounded-xl bg-zinc-900">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={src} alt={alt ?? ""} className="h-auto w-full object-cover" />
+    <img
+      src={src}
+      alt={alt ?? ""}
+      width={1600}
+      height={900}
+      loading="lazy"
+      decoding="async"
+      className="h-auto w-full object-cover"
+    />
   </span>
 ),
         em: ({ children }) => (

@@ -17,6 +17,7 @@ export default function Hero() {
           ABANOUB
           <br />
           NASSER
+          <span className="sr-only"> — Brand Identity &amp; Website Designer</span>
         </h1>
         <p className="mb-8 text-xs uppercase tracking-[0.25em] text-zinc-600 text-center sm:text-sm sm:tracking-[0.35em]">
           Brand Designer
@@ -24,6 +25,21 @@ export default function Hero() {
         <p className="mx-auto mt-8 max-w-md text-sm text-center font-syne font-semibold leading-[1.6] tracking-tight sm:max-w-none sm:text-base">
           Turn your business into a Memorable Brand.
         </p>
+
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+          <a
+            href="/quote"
+            className="rounded-full bg-white px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-black transition hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            Start your project
+          </a>
+          <a
+            href="#work"
+            className="rounded-full border border-white/20 px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            View work
+          </a>
+        </div>
       </div>
 
       <ScrollIndicator />

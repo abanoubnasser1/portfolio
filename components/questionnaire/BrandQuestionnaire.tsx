@@ -7,7 +7,7 @@ import Link from "next/link";
 type FormValue = string | string[];
 type FormState = Record<string, FormValue>;
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xnjedejb";
+import { googleForms, submitToGoogleForm } from "@/lib/googleForm";
 
 function Field({
   field,
@@ -235,32 +235,26 @@ export default function BrandQuestionnaire() {
 
     setStatus("loading");
 
-    const payload: Record<string, string> = {};
+    const answers: Record<string, string> = {};
     for (const sec of questionnaireSections) {
       for (const field of sec.fields) {
         const value = formData[field.id];
         const otherValue = otherValues[field.id];
-        let finalValue = Array.isArray(value) ? value.join(", ") : value ?? "";
+        const toLabel = (v: string) =>
+          field.options?.find((o) => o.value === v)?.labelEn ?? v;
+        let finalValue = Array.isArray(value)
+          ? value.map(toLabel).join(", ")
+          : value
+            ? toLabel(value)
+            : "";
         if (otherValue) finalValue = `${finalValue} (Other: ${otherValue})`;
-        payload[field.labelEn] = finalValue;
+        answers[field.id] = finalValue;
       }
     }
 
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: "POST",
-        body: JSON.stringify(payload),
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-      });
-
-      if (response.ok) {
-        setStatus("success");
-      } else {
-        setStatus("error");
-      }
+      await submitToGoogleForm(googleForms.questionnaire, answers);
+      setStatus("success");
     } catch {
       setStatus("error");
     }
@@ -355,7 +349,11 @@ export default function BrandQuestionnaire() {
 
       {status === "error" && (
         <p className="mt-4 text-sm text-red-400">
-          Something went wrong. Please try again or email me directly.
+          Something went wrong. Please try again, or send your answers to{" "}
+          <a href="mailto:contact@abanoubnasser.com" className="underline underline-offset-4">
+            contact@abanoubnasser.com
+          </a>
+          .
         </p>
       )}
     </form>
