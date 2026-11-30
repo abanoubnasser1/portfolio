@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="72" viewBox="0 0 1200 72" role="img" aria-label="Branding, Packaging, Websites, Visual Identity">
+  <defs>
+    <linearGradient id="edge" x1="0" x2="1">
+      <stop offset="0"    stop-color="#090909" stop-opacity="1"/>
+      <stop offset="0.12" stop-color="#090909" stop-opacity="0"/>
+      <stop offset="0.88" stop-color="#090909" stop-opacity="0"/>
+      <stop offset="1"    stop-color="#090909" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .t { font: 700 22px 'Syne', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 6px; fill: #fafafa; }
+    .dot { fill: #52525b; font-size: 10px; }
+    .track { animation: slide 18s linear infinite; }
+    @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-1200px); } }
+    @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+  </style>
+
+  <rect width="1200" height="72" fill="#090909"/>
+  <line x1="0" y1="0.5" x2="1200" y2="0.5" stroke="#202020"/>
+  <line x1="0" y1="71.5" x2="1200" y2="71.5" stroke="#202020"/>
+
+  <g class="track">
+    <g id="row">
+      <text x="40" y="44" class="t" textLength="1160" lengthAdjust="spacing">BRANDING  <tspan class="dot">●</tspan>  PACKAGING  <tspan class="dot">●</tspan>  WEBSITES  <tspan class="dot">●</tspan>  VISUAL IDENTITY  <tspan class="dot">●</tspan></text>
+    </g>
+    <use href="#row" x="1200"/>
+  </g>
+
+  <rect width="1200" height="72" fill="url(#edge)"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="Quote flow: pick a package, answer questions, review the summary, send on WhatsApp">
+  <style>
+    .card { fill: #0d0d0d; stroke: #262626; }
+    .num  { font: 700 13px 'Helvetica Neue', Arial, sans-serif; letter-spacing: 3px; fill: #6b6b73; }
+    .ttl  { font: 700 20px 'Syne', 'Helvetica Neue', Arial, sans-serif; fill: #fafafa; }
+    .sub  { font: 400 13px 'Helvetica Neue', Arial, sans-serif; fill: #a1a1aa; }
+    .wa   { fill: #25D366; }
+    .lit  { animation: lit 8s ease-in-out infinite; }
+    .s2 { animation-delay: 2s; } .s3 { animation-delay: 4s; } .s4 { animation-delay: 6s; }
+    @keyframes lit { 0%,30%,100% { stroke: #262626; } 5%,22% { stroke: #fafafa; } }
+    @media (prefers-reduced-motion: reduce) { .lit { animation: none; } }
+  </style>
+
+  <rect width="1200" height="220" fill="#090909"/>
+
+  <!-- connecting line + travelling dot -->
+  <line x1="150" y1="110" x2="1050" y2="110" stroke="#262626" stroke-dasharray="4 8"/>
+  <circle r="5" fill="#fafafa">
+    <animateMotion dur="8s" repeatCount="indefinite" path="M150 110 H1050" keyTimes="0;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.9;1" dur="8s" repeatCount="indefinite"/>
+  </circle>
+
+  <g>
+    <rect class="card lit"    x="30"  y="40" width="240" height="140" rx="20"/>
+    <text x="54" y="78"  class="num">01</text>
+    <text x="54" y="118" class="ttl">Pick a package</text>
+    <text x="54" y="146" class="sub">Logo · Identity · Website</text>
+
+    <rect class="card lit s2" x="330" y="40" width="240" height="140" rx="20"/>
+    <text x="354" y="78"  class="num">02</text>
+    <text x="354" y="118" class="ttl">Answer questions</text>
+    <text x="354" y="146" class="sub">Tailored to the package</text>
+
+    <rect class="card lit s3" x="630" y="40" width="240" height="140" rx="20"/>
+    <text x="654" y="78"  class="num">03</text>
+    <text x="654" y="118" class="ttl">Review summary</text>
+    <text x="654" y="146" class="sub">Saved to Google Forms</text>
+
+    <rect class="card lit s4" x="930" y="40" width="240" height="140" rx="20"/>
+    <text x="954" y="78"  class="num">04</text>
+    <text x="954" y="118" class="ttl">Send on WhatsApp</text>
+    <circle cx="960" cy="141" r="5" class="wa"/>
+    <text x="974" y="146" class="sub">Pre-written message</text>
+  </g>
+</svg>
