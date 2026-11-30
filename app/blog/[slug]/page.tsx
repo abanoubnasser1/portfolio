@@ -65,7 +65,7 @@ export default async function BlogPostPage({
   };
 
   return (
-    <main className="py-24 md:py-32">
+    <main className="pb-24 pt-28 md:pb-32 md:pt-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { googleForms, submitToGoogleForm } from "@/lib/googleForm";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -20,18 +21,13 @@ export default function ContactForm() {
     const data = new FormData(form);
 
     try {
-      const response = await fetch("https://formspree.io/f/xjgngdrj", {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
+      await submitToGoogleForm(googleForms.contact, {
+        name: String(data.get("name") ?? ""),
+        email: String(data.get("email") ?? ""),
+        message: String(data.get("message") ?? ""),
       });
-
-      if (response.ok) {
-        setStatus("success");
-        form.reset();
-      } else {
-        setStatus("error");
-      }
+      setStatus("success");
+      form.reset();
     } catch {
       setStatus("error");
     }

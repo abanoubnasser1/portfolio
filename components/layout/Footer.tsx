@@ -1,98 +1,105 @@
 import Link from "next/link";
+import { quotePackages } from "@/lib/quote";
+import { EMAIL, navLinks, socialLinks } from "@/lib/site";
 
-const quickLinks = [
-  { href: "#work", label: "Work" },
-  { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
-  { href: "/blog", label: "Blog" },
-  { href: "#contact", label: "Contact" },
-];
-
-const socials = [
-  { href: "https://www.behance.net/abanoubnasser", label: "Behance" },
-  { href: "https://instagram.com/abanoubnasser_", label: "Instagram" },
-  { href: "https://wa.me/201094172845", label: "WhatsApp" },
-];
+const heading = "mb-5 text-[11px] uppercase tracking-[0.3em] text-zinc-500";
+const link = "w-fit text-sm text-zinc-300 transition-colors hover:text-white";
 
 export default function Footer() {
   return (
-    <footer className="relative w-full overflow-hidden border-t border-white/10 pt-20">
-      <div className="mx-auto w-full max-w-[1700px] px-6 sm:px-8 md:px-12 lg:px-20">
-        <div className="grid grid-cols-1 gap-10 pb-16 sm:grid-cols-3">
-          <div>
-            <p className="font-syne text-lg font-bold text-white">Abanoub Nasser</p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-zinc-500">
-              Brand designer crafting identities and visual systems that make
-              businesses memorable.
+    <footer className="relative w-full overflow-hidden border-t border-white/10 bg-[#070707]">
+      <div className="mx-auto w-full max-w-[1700px] px-6 pt-16 sm:px-8 md:px-12 md:pt-24 lg:px-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
+          {/* Brand */}
+          <div className="col-span-2 md:col-span-5">
+            <Link href="/" className="font-syne text-xl font-bold text-white">
+              Abanoub Nasser
+            </Link>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
+              Brand identities, packaging and websites for businesses that want
+              to be remembered.
             </p>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="mt-8 inline-flex items-center gap-2 border-b border-white/20 pb-1 text-sm text-white transition-colors hover:border-white"
+            >
+              {EMAIL}
+              <span aria-hidden>↗</span>
+            </a>
           </div>
 
-          <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-zinc-500">
-              Quick Links
-            </p>
-            <div className="flex flex-col gap-2">
-              {quickLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="w-fit text-sm text-zinc-400 transition-colors hover:text-white"
-                >
-                  {link.label}
-                </a>
+          {/* Navigation */}
+          <nav aria-label="Footer" className="md:col-span-2">
+            <p className={heading}>Navigate</p>
+            <ul className="flex flex-col gap-3">
+              {navLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={link}>
+                    {l.label}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
+          </nav>
+
+          {/* Services */}
+          <div className="md:col-span-2">
+            <p className={heading}>Services</p>
+            <ul className="flex flex-col gap-3">
+              {quotePackages.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/quote?package=${p.slug}`} className={link}>
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-zinc-500">
-              Elsewhere
-            </p>
-            <div className="flex flex-col gap-2">
-              {socials.map((s) => (
-                <Link
-                  key={s.href}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-fit text-sm text-zinc-400 transition-colors hover:text-white"
-                >
-                  {s.label}
-                </Link>
+          {/* Social */}
+          <div className="col-span-2 md:col-span-3">
+            <p className={heading}>Connect</p>
+            <ul className="flex flex-col divide-y divide-white/10 border-y border-white/10">
+              {socialLinks.map((s) => (
+                <li key={s.href}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between py-3 text-sm"
+                  >
+                    <span className="text-white">{s.label}</span>
+                    <span className="flex items-center gap-2 text-zinc-500 transition-colors group-hover:text-white">
+                      {s.handle}
+                      <span aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                        ↗
+                      </span>
+                    </span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs text-zinc-600 sm:flex-row">
+        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between md:mt-24">
           <p>© {new Date().getFullYear()} Abanoub Nasser. All rights reserved.</p>
-          <p>Designed &amp; built by Abanoub Nasser</p>
+          <p>Designed &amp; built in Egypt</p>
         </div>
       </div>
 
-      {/* Smeared/blurred big wordmark */}
-      <div className="relative mt-4 w-full">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 select-none"
+      {/* Oversized wordmark, cropped by the page edge */}
+      <div aria-hidden className="pointer-events-none select-none">
+        <p
+          className="font-syne -mb-[0.18em] whitespace-nowrap text-center text-[clamp(3rem,13.5vw,15rem)] font-extrabold leading-none tracking-[-0.03em] text-transparent"
           style={{
-            filter: "blur(10px)",
-            transform: "scaleY(1)",
-            transformOrigin: "top center",
-            maskImage: "linear-gradient(to bottom, black 0%, black 10%, transparent 80%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, black 0%, black 10%, transparent 80%)",
-            opacity: 0.5,
+            backgroundImage: "linear-gradient(to bottom, rgba(255,255,255,0.16), rgba(255,255,255,0.02))",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
           }}
         >
-          <h2 className="font-syne font-extrabold leading-[0.86] tracking-normal text-[clamp(2.5rem,14vw,11rem)] text-center text-white whitespace-nowrap">
-            ABANOUB NASSER
-          </h2>
-        </div>
-
-        <h2 className="relative font-syne font-extrabold leading-[0.86] tracking-normal text-[clamp(2.5rem,14vw,11rem)] text-center whitespace-nowrap overflow-hidden">
           ABANOUB NASSER
-        </h2>
+        </p>
       </div>
     </footer>
   );

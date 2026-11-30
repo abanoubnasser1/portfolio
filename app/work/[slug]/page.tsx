@@ -58,7 +58,7 @@ export default async function ProjectPage({
     <main>
             <ProjectPageEffects />
 
-      <section className="mx-auto w-full max-w-[1700px] px-6 py-16 sm:px-10 md:px-20 md:py-32">
+      <section className="mx-auto w-full max-w-[1700px] px-6 pb-16 pt-28 sm:px-10 md:px-20 md:py-32 md:pt-16">
         <Link
           href="/"
           className="mb-10 inline-block text-sm uppercase tracking-[0.3em] text-zinc-500 transition-colors hover:text-white md:mb-12"

@@ -89,3 +89,7 @@
         width: 100%;
     }
 }
+/* Keep anchored sections clear of the fixed header. */
+section[id] {
+    scroll-margin-top: 80px;
+}

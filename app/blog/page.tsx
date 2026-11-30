@@ -29,7 +29,7 @@ export default function BlogIndexPage() {
   const posts = getSortedPosts();
 
   return (
-    <main className="py-24 md:py-32">
+    <main className="pb-24 pt-28 md:pb-32 md:pt-16">
       <Container>
         <Link
           href="/"

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function QuestionnairePage() {
   return (
-    <main className="mx-auto w-full max-w-[1700px] px-6 py-20 sm:px-10 md:px-20">
+    <main className="mx-auto w-full max-w-[1700px] px-6 pb-20 pt-28 sm:px-10 md:px-20 md:pt-16">
       <Link
         href="/"
         className="mb-10 inline-block text-sm uppercase tracking-[0.3em] text-zinc-500 transition-colors hover:text-white md:mb-12"
