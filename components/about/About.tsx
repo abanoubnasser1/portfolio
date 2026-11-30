@@ -1,60 +1,83 @@
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import Section from "@/components/ui/Section";
 import ScrollBlurText from "@/components/text/ScrollBlurText";
 import DownloadCVButton from "@/components/about/DownloadCVButton";
 
+const yearsDesigning = new Date().getFullYear() - 2019;
+
+const stats = [
+  { value: `${yearsDesigning}+`, label: "Years designing" },
+  { value: "400+", label: "Brands worked with" },
+  { value: "100+", label: "Brand identities" },
+];
+
 export default function About() {
   return (
-    <Section
-      id="about"
-      center={false}
-      fullHeight={false}
-      className="border-zinc-800 pt-24 pb-4 md:pt-32 md:pb-6"
-    >
-      <div className="scroll-section w-full">
-        <div className="scroll-content">
-          <Container>
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-                <div className="col-span-12 lg:col-span-2">
-                <p className="text-xs uppercase tracking-[0.4em] text-zinc-500">
-                  About
-                </p>
-              </div>
+    <section id="about" className="pb-10 pt-24 md:pb-16 md:pt-32">
+      <Container>
+        <p className="mb-10 text-xs uppercase tracking-[0.4em] text-zinc-500 md:mb-14">About</p>
 
-              <div className="order-2 col-span-12 min-w-0 lg:order-1 lg:col-span-6">
-                <ScrollBlurText
-                  text="I'm Abanoub Nasser, a Brand Designer."
-                  className="font-syne font-bold text-[clamp(2rem,2vw,4.8rem)] leading-[1.05] tracking-[-0.02em]"
-                  start="start .62"
-                />
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="min-w-0 lg:col-span-7">
+            <ScrollBlurText
+              text="A brand designer with an engineer's mind."
+              start="start 0.85"
+              end="start 0.45"
+              className="font-syne font-bold text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.04] tracking-[-0.02em]"
+            />
 
-                <ScrollBlurText
-                  text="My work focuses on branding, packaging and digital experiences. Every project is driven by thoughtful research, strong typography and clean visual systems that leave a lasting impression."
-                  className="mt-8 text-base leading-8 text-zinc-400 sm:mt-12 sm:max-w-2xl sm:text-lg sm:leading-9"
-                  start="start 0.6"
-                />
-
-          <DownloadCVButton />
-              </div>
-
-              <div className="order-1 col-span-12 min-w-0 lg:order-2 lg:col-span-4">
-                <div className="relative mx-auto aspect-[3/4] w-full max-w-[240px] self-start sm:max-w-xs lg:max-w-md">
-                  <Image
-                    src="/content/profile1.png"
-                    alt="Abanoub Nasser"
-                    fill
-                    priority
-                    className="object-cover object-bottom"
-                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, 60vw"
-                  />
-                </div>
-              </div>
+            <div className="mt-8 max-w-xl space-y-5 text-base leading-relaxed text-zinc-400 sm:text-lg">
+              <p>
+                I&apos;m Abanoub, a brand designer since 2019 and a{" "}
+                <span className="text-white">Computer &amp; Control Systems engineer</span>.
+              </p>
+              <p>
+                That mix shapes how I work: identities built on research and clear
+                systems, and websites I design <em className="not-italic text-white">and</em>{" "}
+                build myself, so your brand looks the same on a shelf, a screen and a sign.
+              </p>
             </div>
-          </Container>
+
+            <dl className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-y border-white/10 py-8 sm:gap-8">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="font-syne text-[clamp(1.9rem,4vw,3rem)] font-bold leading-none text-white">
+                    {s.value}
+                  </dd>
+                  <dd aria-hidden className="mt-2 text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+                    {s.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/quote"
+                className="inline-flex items-center justify-center rounded-full bg-white px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-black transition hover:bg-zinc-200"
+              >
+                Start a project
+              </Link>
+              <DownloadCVButton />
+            </div>
+          </div>
+
+          <div className="min-w-0 lg:col-span-5">
+            <div className="relative mx-auto aspect-[3/4] w-full max-w-[220px] sm:max-w-xs lg:max-w-md">
+              <Image
+                src="/content/profile1.png"
+                alt="Abanoub Nasser"
+                fill
+                priority
+                className="object-cover object-bottom"
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 320px, 220px"
+              />
+            </div>
+          </div>
         </div>
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }
