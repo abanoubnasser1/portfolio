@@ -1,4 +1,5 @@
 import Container from "@/components/ui/Container";
+import ScrollBlurText from "@/components/text/ScrollBlurText";
 
 const steps = [
   {
@@ -39,9 +40,13 @@ export default function StackingProcess() {
           <p className="mb-4 text-xs uppercase tracking-[0.4em] text-zinc-500">
             Process
           </p>
-          <h2 className="font-syne max-w-3xl text-[clamp(2.2rem,5vw,4.2rem)] font-bold leading-[1.02] text-white">
-            A clear path from brief to brand.
-          </h2>
+          <ScrollBlurText
+              as="h2"
+              text="A clear path from brief to brand."
+              start="start 0.92"
+              end="start 0.6"
+              className="font-syne max-w-3xl text-[clamp(2.2rem,5vw,4.2rem)] font-bold leading-[1.02] text-white"
+            />
         </div>
 
         <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2 xl:grid-cols-4">

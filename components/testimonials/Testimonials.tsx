@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ScrollBlurText from "@/components/text/ScrollBlurText";
 import Container from "@/components/ui/Container";
 import { testimonials, type Testimonial } from "@/lib/testimonials";
 
@@ -36,9 +37,13 @@ export default function Testimonials() {
           <p className="mb-4 text-xs uppercase tracking-[0.4em] text-zinc-500">
             What Clients Say
           </p>
-          <h2 className="font-syne max-w-3xl text-[clamp(2.2rem,5vw,4.2rem)] font-bold leading-[1.02] text-white">
-            Trusted by founders &amp; teams.
-          </h2>
+          <ScrollBlurText
+              as="h2"
+              text="Trusted by founders & teams."
+              start="start 0.92"
+              end="start 0.6"
+              className="font-syne max-w-3xl text-[clamp(2.2rem,5vw,4.2rem)] font-bold leading-[1.02] text-white"
+            />
         </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">

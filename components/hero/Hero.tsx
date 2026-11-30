@@ -2,7 +2,7 @@ import ScrollIndicator from "./ScrollIndicator";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center">
+    <section data-no-reveal className="relative flex min-h-screen items-center">
       <div className="mx-auto w-full max-w-[1700px] px-6 py-20 sm:px-10 md:px-16 lg:px-24 xl:px-40">
         <h1
           className="
