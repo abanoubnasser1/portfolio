@@ -22,9 +22,11 @@ const SKIP = [
 ].join(",");
 
 /**
- * Scroll-linked blur reveal for every text and media element inside <main>
- * and <footer>. Only the outermost match is animated, so nested elements
- * (a <p> inside an <li>) don't blur twice.
+ * Blur reveal for every text and media element inside <main> and <footer>.
+ * When an element enters the viewport it plays a short reveal to fully sharp,
+ * once, so nothing is ever left half-blurred while someone is reading.
+ * Elements entering together are staggered. Only the outermost match is
+ * animated, so nested elements (a <p> inside an <li>) don't blur twice.
  */
 export default function ScrollReveal() {
   const pathname = usePathname();
@@ -33,7 +35,8 @@ export default function ScrollReveal() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
-    const tweens: gsap.core.Tween[] = [];
+    let triggers: ScrollTrigger[] = [];
+    let targets: Element[] = [];
     // Wait for the page transition to render the new route.
     const timer = setTimeout(() => {
       const roots = document.querySelectorAll("main, footer");
@@ -50,31 +53,34 @@ export default function ScrollReveal() {
         }
         // Already on screen (or scrolled past) when the page opens: leave it sharp.
         if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
-        tweens.push(
-          gsap.fromTo(
-            el,
-            { opacity: 0, filter: "blur(10px)", y: 14 },
-            {
-              opacity: 1,
-              filter: "blur(0px)",
-              y: 0,
-              ease: "none",
-              // clamp() keeps elements near the page bottom from staying half-blurred.
-              scrollTrigger: { trigger: el, start: "clamp(top 95%)", end: "clamp(top 70%)", scrub: 0.6 },
-            },
-          ),
-        );
+        targets.push(el);
+      });
+
+      gsap.set(targets, { opacity: 0, filter: "blur(10px)", y: 14 });
+      triggers = ScrollTrigger.batch(targets, {
+        start: "top bottom",
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            opacity: 1,
+            filter: "blur(0px)",
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            stagger: { amount: Math.min(0.4, batch.length * 0.05) },
+            overwrite: true,
+          }),
       });
       ScrollTrigger.refresh();
     }, 500);
 
     return () => {
       clearTimeout(timer);
-      tweens.forEach((t) => {
-        t.scrollTrigger?.kill();
-        t.kill();
-      });
-      gsap.set(tweens.flatMap((t) => t.targets() as Element[]), { clearProps: "opacity,filter,transform" });
+      triggers.forEach((t) => t.kill());
+      gsap.killTweensOf(targets);
+      gsap.set(targets, { clearProps: "opacity,filter,transform" });
+      triggers = [];
+      targets = [];
     };
   }, [pathname]);
 
