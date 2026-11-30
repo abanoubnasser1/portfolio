@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ScrollBlurText from "@/components/text/ScrollBlurText";
 import Container from "@/components/ui/Container";
 import { quotePackages } from "@/lib/quote";
 
@@ -79,9 +80,13 @@ export default function Services() {
             <p className="mb-4 text-xs uppercase tracking-[0.4em] text-zinc-500">
               What I Do
             </p>
-            <h2 className="font-syne max-w-2xl text-[clamp(2.2rem,5vw,4.2rem)] font-bold leading-[1.02] text-white">
-              Services &amp; pricing
-            </h2>
+            <ScrollBlurText
+              as="h2"
+              text="Services & pricing"
+              start="start 0.92"
+              end="start 0.6"
+              className="font-syne max-w-2xl text-[clamp(2.2rem,5vw,4.2rem)] font-bold leading-[1.02] text-white"
+            />
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-zinc-400 md:text-right">
             Clear packages with starting prices in Egyptian Pounds. Every project gets

@@ -49,6 +49,8 @@ interface ScrollBlurTextProps {
    * 0 = no overlap (old on/off behavior).
    */
   overlap?: number;
+  /** Element to render, e.g. "h2" for a section heading. Defaults to <p>. */
+  as?: "p" | "h1" | "h2" | "h3" | "blockquote" | "span";
 }
 
 export default function ScrollBlurText({
@@ -58,8 +60,9 @@ export default function ScrollBlurText({
   start = "start 0.9",
   end = "start 0.4",
   overlap = 4,
+  as: Tag = "p",
 }: ScrollBlurTextProps) {
-  const containerRef = useRef<HTMLParagraphElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -74,7 +77,7 @@ export default function ScrollBlurText({
   const step = count > 1 ? (1 - windowWidth) / (count - 1) : 0;
 
   return (
-    <p ref={containerRef} className={className}>
+    <Tag ref={containerRef as never} className={className} data-blur-text="">
       {resolvedItems.map((item, i) => {
         const rangeStart = i * step;
         const rangeEnd = Math.min(1, rangeStart + windowWidth);
@@ -125,6 +128,6 @@ export default function ScrollBlurText({
           </RevealWrapper>
         );
       })}
-    </p>
+    </Tag>
   );
 }

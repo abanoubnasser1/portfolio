@@ -14,6 +14,7 @@ import { Analytics } from "@vercel/analytics/react";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import MotionProvider from "@/components/providers/MotionProvider";
 import Navbar from "@/components/layout/Navbar";
+import ScrollReveal from "@/components/providers/ScrollReveal";
 import Footer from "@/components/layout/Footer";
 
 
@@ -125,6 +126,7 @@ export default function RootLayout({
         <PageTransition>
           <AnimationProvider />
           <ScrollProvider />
+          <ScrollReveal />
           <SmoothScroll>
             {children}
             <Footer />
