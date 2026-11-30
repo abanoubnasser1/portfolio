@@ -355,6 +355,39 @@ const FORMS = {
   },
 };
 
+const CONTACT_FORM = {
+  title: "Contact Messages",
+  sheet: "Contact Messages Responses",
+  fields: [
+  {
+    "id": "name",
+    "section": "",
+    "title": "Name",
+    "help": "",
+    "long": false
+  },
+  {
+    "id": "email",
+    "section": "",
+    "title": "Email",
+    "help": "",
+    "long": false
+  },
+  {
+    "id": "message",
+    "section": "",
+    "title": "Message",
+    "help": "",
+    "long": true
+  }
+],
+};
+
+// Creates only the contact form (use this if the other two forms already exist).
+function setupContactForm() {
+  Logger.log(JSON.stringify({ contact: buildForm_(CONTACT_FORM) }));
+}
+
 function buildForm_(def) {
   const form = FormApp.create(def.title);
   form.setDescription("Submitted from abanoubnasser.com");

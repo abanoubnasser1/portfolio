@@ -6,7 +6,9 @@ export type GoogleFormConfig = {
   entries: Record<string, string>;
 };
 
-export const googleForms: Record<"questionnaire" | "quote", GoogleFormConfig> = {
+export const googleForms: Record<"questionnaire" | "quote" | "contact", GoogleFormConfig> = {
+  // Fill from setupContactForm() in scripts/google-form-setup.gs.
+  contact: { action: "", entries: {} },
   questionnaire: {
     action:
       "https://docs.google.com/forms/d/e/1FAIpQLScUsFim_dHXUSaTeIrVzoaIgSFRHKbv0-C9mFh26um2c3MQFg/formResponse",
