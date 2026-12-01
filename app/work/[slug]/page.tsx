@@ -222,27 +222,28 @@ export default async function ProjectPage({
         </section>
       )}
 
-      {/* Gallery: one full-width image, then a pair, repeating */}
+      {/* Gallery: the designer's own sequence, full width, back to back, no gaps.
+          Each image continues the next, so it is never reordered, cropped or
+          blur-revealed piece by piece. */}
       {gallery.length > 0 && (
-        <section className="mx-auto w-full max-w-[1700px] px-6 py-16 sm:px-10 md:px-20 md:py-24" aria-label="Project gallery">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
-            {gallery.map((img, i) => {
-              const full = i % 3 === 0;
-              return (
-                <div
-                  key={img}
-                  className={`relative overflow-hidden rounded-2xl bg-zinc-900 ${full ? "md:col-span-2" : "aspect-[4/3]"}`}
-                >
-                  <Image
-                    src={img}
-                    alt={`${project.title} — detail ${i + 1}`}
-                    {...(full
-                      ? { width: 1600, height: 1000, className: "h-auto w-full", sizes: "(min-width: 1700px) 1540px, 100vw" }
-                      : { fill: true, className: "object-cover", sizes: "(min-width: 768px) 50vw, 100vw" })}
-                  />
-                </div>
-              );
-            })}
+        <section
+          data-no-reveal
+          aria-label="Project gallery"
+          className="mx-auto w-full max-w-[1700px] px-6 py-16 sm:px-10 md:px-20 md:py-24"
+        >
+          <div className="flex flex-col">
+            {gallery.map((img, i) => (
+              <div key={img} className="relative w-full overflow-hidden bg-zinc-900">
+                <Image
+                  src={img}
+                  alt={`${project.title} detail ${i + 1}`}
+                  width={1600}
+                  height={1200}
+                  className="h-auto w-full object-contain"
+                  sizes="100vw"
+                />
+              </div>
+            ))}
           </div>
         </section>
       )}
