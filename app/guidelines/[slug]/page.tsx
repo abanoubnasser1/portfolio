@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guidelines, getGuidelineBySlug } from "@/lib/guidelines";
 import { projects } from "@/lib/projects";
+import GuidelineViewer from "@/components/guidelines/GuidelineViewer";
 
 export function generateStaticParams() {
   return guidelines.map((g) => ({ slug: g.slug }));
@@ -37,7 +38,7 @@ export default async function GuidelinePage({
   const backHref = sourceProject ? `/work/${sourceProject.slug}` : "/";
 
   return (
-    <main className="flex min-h-screen flex-col">
+    <main className="flex min-h-screen flex-col pt-20 md:pt-0">
       <div className="mx-auto flex w-full max-w-[1700px] flex-col gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10 md:px-20">
         <div className="flex items-center gap-4">
           <Link
@@ -71,11 +72,11 @@ export default async function GuidelinePage({
         </div>
       </div>
 
-      <div className="flex-1 border-t border-white/10 bg-zinc-950">
-        <iframe
-          src={`${guideline.pdfPath}#toolbar=0`}
+      {/* The book scrolls with the page; the footer comes after the last page. */}
+      <div data-no-reveal className="mx-auto w-full max-w-[1400px] px-4 pb-20 pt-4 sm:px-8 md:px-12">
+        <GuidelineViewer
+          src={guideline.pdfPath}
           title={`${guideline.clientName} ${guideline.title}`}
-          className="h-[85vh] w-full"
         />
       </div>
     </main>
