@@ -6,7 +6,6 @@ import { projects, getProjectBySlug } from "@/lib/projects";
 import { getCaseStudy } from "@/lib/caseStudies";
 import { testimonials } from "@/lib/testimonials";
 import ProjectPageEffects from "@/components/work/ProjectPageEffects";
-import ScrollBlurText from "@/components/text/ScrollBlurText";
 
 const SITE = "https://abanoubnasser.com";
 
@@ -206,13 +205,9 @@ export default async function ProjectPage({
 
           <div className="border-t border-white/10 py-16 md:py-24">
             <p className={label}>02 · The idea</p>
-            <ScrollBlurText
-              as="p"
-              text={cs.idea}
-              start="start 0.9"
-              end="start 0.5"
-              className="font-syne mt-6 max-w-5xl text-[clamp(1.6rem,3.4vw,3rem)] font-bold leading-[1.15] tracking-[-0.01em] text-white"
-            />
+            <p className="font-syne mt-6 max-w-5xl text-[clamp(1.6rem,3.4vw,3rem)] font-bold leading-[1.15] tracking-[-0.01em] text-white">
+              {cs.idea}
+            </p>
           </div>
 
           <Chapter n="03" title="The solution">
