@@ -126,6 +126,31 @@ export default async function ProjectPage({
         <p className="mt-8 max-w-2xl text-lg leading-relaxed text-zinc-300 sm:text-xl">
           {cs?.summary ?? project.description}
         </p>
+
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          {project.guidelineSlug && (
+            <Link
+              href={`/guidelines/${project.guidelineSlug}`}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-black transition hover:bg-zinc-200"
+            >
+              View brand guidelines
+              <span aria-hidden>→</span>
+            </Link>
+          )}
+          <a
+            href={project.behanceHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition ${
+              project.guidelineSlug
+                ? "border border-white/20 text-white hover:border-white/60"
+                : "bg-white text-black hover:bg-zinc-200"
+            }`}
+          >
+            Full case on Behance
+            <span aria-hidden>↗</span>
+          </a>
+        </div>
       </section>
 
       {/* Cover */}
@@ -273,24 +298,6 @@ export default async function ProjectPage({
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={project.behanceHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-white/20 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white/60"
-                >
-                  Full case on Behance ↗
-                </a>
-                {project.guidelineSlug && (
-                  <Link
-                    href={`/guidelines/${project.guidelineSlug}`}
-                    className="rounded-full border border-white/20 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white/60"
-                  >
-                    Brand guidelines
-                  </Link>
-                )}
-              </div>
             </div>
           </div>
         </section>
