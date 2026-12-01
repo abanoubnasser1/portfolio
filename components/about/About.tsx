@@ -21,8 +21,8 @@ function toWords(sentence: string): ScrollBlurItem[] {
 
 const stats = [
   { value: `${yearsDesigning}+`, label: "Years designing" },
-  { value: "400+", label: "Brands worked with" },
-  { value: "100+", label: "Brand identities" },
+  { value: "200+", label: "Brands worked with" },
+  { value: "50+", label: "Brand identities" },
 ];
 
 export default function About() {
