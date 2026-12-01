@@ -159,18 +159,18 @@ export const caseStudies: Record<string, CaseStudy> = {
     industry: "Veils & hijabs",
     services: ["Brand identity", "Pattern design", "Product applications"],
     summary:
-      "An Arabic calligraphic identity for a modest fashion brand named after the Palestinian city of Haifa.",
+      "An Arabic calligraphic identity for a modest fashion brand named after the Palestinian city of Haifa, with a logo shaped like the map of Palestine.",
     challenge:
       "Haifa specialises in veils and hijabs and takes its name from Haifa, the “Bride of Carmel” on the Palestinian coast. The brand wanted an identity that honours those roots with pride, while staying elegant and wearable for everyday fashion.",
     idea:
-      "Let the name carry the heritage. The logo is a flowing Arabic calligraphic form of “حيفا”, moving like draped fabric, supported by patterns drawn from Palestinian embroidery and the keffiyeh.",
+      "Let the name carry the homeland. The word “حيفا” is written in flowing Arabic calligraphy whose silhouette takes the shape of the map of Palestine, so the name and the land become one mark.",
     solution: [
-      "The calligraphic wordmark is fluid and feminine, and strong enough to stand alone as a label, a print or a stamp on fabric.",
+      "The calligraphic letters of “حيفا” are drawn to follow the outline of the map of Palestine. The result is fluid and feminine like draped fabric, and strong enough to stand alone as a label, a print or a stamp on fabric.",
       "A deep burgundy and black palette, with tatreez-inspired motifs, connects the products to their cultural story without overwhelming them.",
       "The identity runs across woven labels, scarves, tote bags, business cards and printed fabric, so every piece carries a small part of Haifa.",
     ],
     highlights: [
-      { title: "Calligraphic wordmark", text: "حيفا written to move like fabric." },
+      { title: "Map of Palestine", text: "حيفا written in the shape of the homeland." },
       { title: "Heritage patterns", text: "Motifs from tatreez and the keffiyeh." },
       { title: "Burgundy & black", text: "A rich, confident palette for fashion." },
       { title: "Made for products", text: "Labels, scarves, totes and prints." },
