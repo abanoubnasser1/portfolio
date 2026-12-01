@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Elements that blur in as they scroll into view, site-wide.
 const TARGETS = [
@@ -32,11 +31,13 @@ export default function ScrollReveal() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // Home page only: inner pages (blog, work, guidelines, forms) stay static.
+    if (pathname !== "/") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
 
-    let triggers: ScrollTrigger[] = [];
     let targets: Element[] = [];
+    let pending = new Set<Element>();
+    let onScroll: (() => void) | null = null;
     // Wait for the page transition to render the new route.
     const timer = setTimeout(() => {
       const roots = document.querySelectorAll("main, footer");
@@ -57,29 +58,47 @@ export default function ScrollReveal() {
       });
 
       gsap.set(targets, { opacity: 0, filter: "blur(10px)", y: 14 });
-      triggers = ScrollTrigger.batch(targets, {
-        start: "top bottom",
-        once: true,
-        onEnter: (batch) =>
-          gsap.to(batch, {
-            opacity: 1,
-            filter: "blur(0px)",
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            stagger: { amount: Math.min(0.4, batch.length * 0.05) },
-            overwrite: true,
-          }),
-      });
-      ScrollTrigger.refresh();
+      pending = new Set(targets);
+
+      // Reveal everything that has reached the screen or been scrolled past.
+      // Checking real positions on every scroll means layout shifts (late
+      // images) and big jumps (anchor links, End key) can never leave an
+      // element hidden.
+      const reveal = () => {
+        if (!pending.size) return;
+        const entering: Element[] = [];
+        pending.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) entering.push(el);
+        });
+        if (!entering.length) return;
+        entering.forEach((el) => pending.delete(el));
+        gsap.to(entering, {
+          opacity: 1,
+          filter: "blur(0px)",
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: { amount: Math.min(0.4, entering.length * 0.05) },
+          overwrite: true,
+        });
+      };
+      // Called straight from the scroll event: only cheap position reads, and
+      // it never depends on animation frames being delivered.
+      onScroll = reveal;
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      reveal();
     }, 500);
 
     return () => {
       clearTimeout(timer);
-      triggers.forEach((t) => t.kill());
+      if (onScroll) {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      }
+      pending.clear();
       gsap.killTweensOf(targets);
       gsap.set(targets, { clearProps: "opacity,filter,transform" });
-      triggers = [];
       targets = [];
     };
   }, [pathname]);
