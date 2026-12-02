@@ -220,32 +220,31 @@ export const caseStudies: Record<string, CaseStudy> = {
   "Zelal-HomeDecorAndFurniture": {
     client: "Zelal",
     industry: "Home decor & furniture",
-    services: ["Brand identity", "Packaging", "E-commerce applications"],
+    services: ["Brand identity", "Packaging", "Stationery"],
     summary:
       "A warm, minimal identity for a home decor brand named after the quiet beauty of shadows.",
     challenge:
-      "Zelal sells refined furniture and home accessories, online and in person. Its name, from the Arabic “ظلال” (shadows, shades), promised calm and warmth, and the identity needed to deliver that feeling on a website, a delivery box and a business card alike.",
+      "Zelal sells refined furniture and home accessories, online and in person. Its name, from the Arabic “ظلال” (shadows, shades), promised calm and warmth, and the identity needed to deliver that feeling on a delivery box, a sign and a business card alike.",
     idea:
       "Three ideas in one simple shape: shadows, home and the letter Z. Layered roof lines cast shadows on each other, forming a house and a Z at the same time.",
     solution: [
       "Explored through five directions (simple, abstract, Arabic soul, pictorial, independent), the final mark is a clean, layered house that holds up from a favicon to a storefront.",
       "A palette of tawny, cedar brown and bone, inspired by wood and natural light, gives the brand a warm, crafted feel.",
-      "The system extends to shipping boxes with patterned tape, stationery with wax seals, and an e-commerce site design where the products take centre stage.",
+      "The system extends to shipping boxes with patterned tape and stationery with wax seals, so every touchpoint feels as considered as the furniture itself.",
     ],
     highlights: [
       { title: "Shadow · Home · Z", text: "Three meanings in one layered mark." },
       { title: "Warm wood palette", text: "Tawny, cedar and bone." },
       { title: "Unboxing moment", text: "Branded boxes and patterned tape." },
-      { title: "E-commerce ready", text: "Applied to an online store design." },
+      { title: "Crafted details", text: "Wax seals and refined stationery." },
     ],
     deliverables: [
       "Logo & variations",
       "Color palette & typography",
       "Shipping packaging",
       "Stationery",
-      "E-commerce UI concept",
     ],
-    quotePackage: "brand-website",
+    quotePackage: "identity",
   },
 
   "PlanB-BurgerRestaurant": {
