@@ -22,9 +22,9 @@ export default function CustomCursor() {
       }
     `;
     document.head.appendChild(styleTag);
-    setIsVisible(true);
 
     function handleMouseMove(e: MouseEvent) {
+      setIsVisible(true);
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
       }
