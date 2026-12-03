@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { syne } from "@/app/fonts";
@@ -94,16 +95,18 @@ img: ({ src, alt }) => (
           <hr className="border-white/10 my-10" />
         ),
 
-        a: ({ href, children }) => (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white underline underline-offset-4 hover:opacity-70 transition"
-          >
-            {children}
-          </a>
-        ),
+        a: ({ href, children }) => {
+          const internal = href?.startsWith("/");
+          return internal ? (
+            <Link href={href!} className="text-white underline underline-offset-4 hover:opacity-70 transition">
+              {children}
+            </Link>
+          ) : (
+            <a href={href} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:opacity-70 transition">
+              {children}
+            </a>
+          );
+        },
 
         code: ({ children }) => (
           <code className="bg-white/10 rounded px-1.5 py-1 text-sm">
