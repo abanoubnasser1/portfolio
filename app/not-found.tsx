@@ -18,7 +18,7 @@ export default function NotFound() {
           Back home
         </Link>
         <Link
-          href="/#work"
+          href="/work"
           className="rounded-full border border-white/20 px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white/50"
         >
           View work

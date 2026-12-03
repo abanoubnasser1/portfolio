@@ -3,11 +3,11 @@ export const EMAIL = "contact@abanoubnasser.com";
 export const WHATSAPP_URL = "https://wa.me/201094172845";
 
 export const navLinks = [
-  { href: "/#work", label: "Work" },
-  { href: "/#services", label: "Services" },
-  { href: "/#about", label: "About" },
+  { href: "/work", label: "Work" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 // The desktop header keeps only the steps toward hiring; Blog lives in the

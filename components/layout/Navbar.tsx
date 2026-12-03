@@ -47,7 +47,12 @@ export default function Navbar({ home = false }: { home?: boolean }) {
     };
   }, [open]);
 
-  const isActive = (href: string) => !href.includes("#") && pathname.startsWith(href);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  // Inner pages get a Home link first; the home page doesn't need one.
+  const homeLink = { href: "/", label: "Home" };
+  const desktopLinks = pathname === "/" ? headerLinks : [homeLink, ...headerLinks];
+  const mobileLinks = pathname === "/" ? navLinks : [homeLink, ...navLinks];
 
   // The homepage renders its own Navbar right after the hero (see app/page.tsx).
   if (pathname === "/" && !home) return null;
@@ -77,7 +82,7 @@ export default function Navbar({ home = false }: { home?: boolean }) {
           aria-label="Primary"
           className="relative flex h-20 items-center justify-center gap-2 px-6"
         >
-          {headerLinks.map((link) => {
+          {desktopLinks.map((link) => {
             const active = isActive(link.href);
             return (
               <Link
@@ -145,7 +150,7 @@ export default function Navbar({ home = false }: { home?: boolean }) {
             </div>
 
             <nav aria-label="Mobile" className="mt-12 flex flex-col">
-              {navLinks.map((link, i) => (
+              {mobileLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
                   initial={{ opacity: 0, y: 12 }}

@@ -100,7 +100,7 @@ export default async function ProjectPage({
       {/* Intro */}
       <section className="mx-auto w-full max-w-[1700px] px-6 pb-12 pt-28 sm:px-10 md:px-20 md:pb-16 md:pt-16">
         <Link
-          href="/#work"
+          href="/work"
           className="mb-10 inline-block text-sm uppercase tracking-[0.3em] text-zinc-500 transition-colors hover:text-white md:mb-12"
         >
           ← All work
@@ -315,7 +315,7 @@ export default async function ProjectPage({
               Get a quote
             </Link>
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center justify-center rounded-full border border-white/20 px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white/60"
             >
               Contact

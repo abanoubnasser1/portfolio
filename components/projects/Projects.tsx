@@ -1,25 +1,27 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { projects as allProjects } from "@/lib/projects";
+import { MoreLink } from "@/components/ui/PageHeader";
 
 // Shown in the order of lib/projects.ts, so the strongest work leads.
 const orderedProjects = allProjects;
 
-export default function Projects() {
-  const [showAll, setShowAll] = useState(false);
-
-  const visibleProjects = showAll ? orderedProjects : orderedProjects.slice(0, 4);
-  const hasMore = allProjects.length > 4;
+// On the home page (limit set) it shows the first few projects and links to
+// /work; on /work it shows them all, under the page header.
+export default function Projects({ limit }: { limit?: number }) {
+  const visibleProjects = limit ? orderedProjects.slice(0, limit) : orderedProjects;
+  const hasMore = !!limit && allProjects.length > limit;
 
   return (
-    <section id="work" className="mx-auto w-full max-w-[1700px] px-6 pb-20 pt-8 sm:px-10 md:px-20 md:pb-32 md:pt-10">
-      <p className="mb-10 uppercase tracking-[0.35em] text-zinc-500 md:mb-16">
-        Selected Work
-      </p>
+    <section id="work" className={`mx-auto w-full max-w-[1700px] px-6 pb-20 sm:px-10 md:px-20 md:pb-32 ${limit ? "pt-8 md:pt-10" : "pt-0"}`}>
+      {limit && (
+        <p className="mb-10 uppercase tracking-[0.35em] text-zinc-500 md:mb-16">
+          Selected Work
+        </p>
+      )}
 
       <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 md:gap-y-20">
         {visibleProjects.map((project, i) => (
@@ -70,14 +72,9 @@ export default function Projects() {
         ))}
       </div>
 
-      {hasMore && !showAll && (
+      {hasMore && (
         <div className="mt-16 flex justify-center">
-          <button
-            onClick={() => setShowAll(true)}
-            className="rounded-full border border-white/10 px-6 py-2.5 text-xs uppercase tracking-widest text-zinc-400 transition-colors hover:border-white/30 hover:text-white"
-          >
-            Show More
-          </button>
+          <MoreLink href="/work">All {allProjects.length} projects</MoreLink>
         </div>
       )}
     </section>
