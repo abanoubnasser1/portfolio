@@ -1,118 +1,118 @@
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { syne } from "@/app/fonts";
-
 
 interface MarkdownProps {
   content: string;
+  lang?: "en" | "ar";
 }
 
-export default function Markdown({ content }: MarkdownProps) {
+// Article typography for blog posts. Body and headings share one clean sans
+// (Geist for English, IBM Plex Sans Arabic for Arabic); Syne is kept for the page title only.
+export default function Markdown({ content, lang = "en" }: MarkdownProps) {
+  const ar = lang === "ar";
+  const body = `text-[17px] md:text-[18px] text-zinc-300 ${ar ? "leading-[2]" : "leading-[1.8]"}`;
+  const linkClass =
+    "font-medium text-white underline decoration-[#d8c3a5]/60 decoration-1 underline-offset-[5px] transition-colors hover:decoration-white";
+
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
         h1: ({ children }) => (
-          <h1 className={`font-syne ${syne.className} text-5xl font-bold mb-8`}>
-            {children}
-          </h1>
+          <h2 className="mb-6 mt-16 text-3xl font-semibold tracking-tight text-white md:text-4xl">{children}</h2>
         ),
-
         h2: ({ children }) => (
-          <h2 className={`font-syne ${syne.className} text-4xl font-bold mt-14 mb-6`}>
+          <h2
+            className={`mb-5 mt-16 text-[26px] font-semibold text-white md:text-[30px] ${
+              ar ? "leading-snug" : "leading-tight tracking-tight"
+            }`}
+          >
             {children}
           </h2>
         ),
-
         h3: ({ children }) => (
-          <h3 className={`font-syne ${syne.className} text-3xl font-semibold mt-10 mb-4`}>
-            {children}
-          </h3>
+          <h3 className="mb-4 mt-10 text-xl font-semibold text-white md:text-[22px]">{children}</h3>
         ),
 
-        p: ({ children }) => (
-          <p className=" text-xl leading-8 text-neutral-300 mb-6">
-            {children}
-          </p>
-        ),
+        p: ({ children }) => <p className={`mb-6 ${body}`}>{children}</p>,
 
         ul: ({ children }) => (
-          <ul className="list-disc pl-6 space-y-3 mb-6">
-            {children}
-          </ul>
+          <ul className={`mb-8 list-disc space-y-2.5 ps-6 marker:text-[#d8c3a5] ${body}`}>{children}</ul>
         ),
-
         ol: ({ children }) => (
-          <ol className="list-decimal pl-6 space-y-3 mb-6">
+          <ol
+            className={`mb-8 list-decimal space-y-2.5 ps-6 marker:font-semibold marker:text-[#d8c3a5] ${body}`}
+          >
             {children}
           </ol>
         ),
+        li: ({ children }) => <li className="ps-1.5">{children}</li>,
 
-        li: ({ children }) => (
-          <li className=" text-xl text-neutral-300">
-            {children}
-          </li>
+        strong: ({ children }) => <strong className="font-semibold text-white">{children}</strong>,
+        em: ({ children }) => <em className={ar ? "not-italic text-white" : "italic text-zinc-100"}>{children}</em>,
+
+        img: ({ src, alt }) => (
+          <span className="my-12 block overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={typeof src === "string" ? src : undefined}
+              alt={alt ?? ""}
+              width={1600}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full object-cover"
+            />
+          </span>
         ),
 
-        strong: ({ children }) => (
-          <strong className="font-semibold text-xl text-white">
-            {children}
-          </strong>
-        ),
-img: ({ src, alt }) => (
-  <span className="my-8 block overflow-hidden rounded-xl bg-zinc-900">
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img
-      src={src}
-      alt={alt ?? ""}
-      width={1600}
-      height={900}
-      loading="lazy"
-      decoding="async"
-      className="h-auto w-full object-cover"
-    />
-  </span>
-),
-        em: ({ children }) => (
-          <em className="italic text-xl text-neutral-100">
-            {children}
-          </em>
-        ),
         table: ({ children }) => (
-            <table className="w-full text-center text-xl text-neutral-300 border border-white/10 mb-6">
+          <div className="my-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+            <table className="w-full min-w-[560px] border-collapse text-start text-[15px] leading-relaxed md:text-base">
               {children}
             </table>
-          ),
+          </div>
+        ),
+        thead: ({ children }) => <thead className="bg-white/[0.04]">{children}</thead>,
+        th: ({ children }) => (
+          <th
+            className={`px-5 py-4 text-start align-bottom first:whitespace-nowrap font-medium text-zinc-400 ${
+              ar ? "text-sm" : "text-xs uppercase tracking-[0.12em]"
+            }`}
+          >
+            {children}
+          </th>
+        ),
+        tr: ({ children }) => <tr className="border-t border-white/10 first:border-t-0">{children}</tr>,
+        td: ({ children }) => (
+          <td className="px-5 py-4 align-top text-zinc-300 first:whitespace-nowrap first:font-medium first:text-white">{children}</td>
+        ),
 
         blockquote: ({ children }) => (
-          <blockquote className="border-l-4 border-white/20 pl-5 italic text-neutral-400 my-8">
+          <blockquote
+            className={`my-12 border-s-2 border-[#d8c3a5] ps-6 font-medium [&_p]:m-0 [&_p]:text-xl [&_p]:text-white md:[&_p]:text-2xl [&_strong]:font-medium ${
+              ar ? "[&_p]:leading-relaxed" : "[&_p]:leading-snug"
+            }`}
+          >
             {children}
           </blockquote>
         ),
 
-        hr: () => (
-          <hr className="border-white/10 my-10" />
-        ),
+        hr: () => <hr className="my-14 border-white/10" />,
 
-        a: ({ href, children }) => {
-          const internal = href?.startsWith("/");
-          return internal ? (
-            <Link href={href!} className="text-white underline underline-offset-4 hover:opacity-70 transition">
+        a: ({ href, children }) =>
+          href?.startsWith("/") ? (
+            <Link href={href} className={linkClass}>
               {children}
             </Link>
           ) : (
-            <a href={href} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:opacity-70 transition">
+            <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
               {children}
             </a>
-          );
-        },
+          ),
 
-        code: ({ children }) => (
-          <code className="bg-white/10 rounded px-1.5 py-1 text-sm">
-            {children}
-          </code>
-        ),
+        code: ({ children }) => <code className="rounded bg-white/10 px-1.5 py-0.5 text-[0.9em]">{children}</code>,
       }}
     >
       {content}

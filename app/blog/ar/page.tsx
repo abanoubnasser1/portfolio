@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import BlogIndex from "@/components/blog/BlogIndex";
+
+export const metadata: Metadata = {
+  title: "المدونة",
+  description:
+    "مقالات عملية عن البراندنج وتصميم اللوجو والألوان والهوية البصرية لأصحاب الأنشطة في مصر والسعودية والخليج.",
+  alternates: { canonical: "/blog/ar", languages: { en: "/blog", ar: "/blog/ar" } },
+  openGraph: {
+    title: "المدونة | Abanoub Nasser",
+    description: "مقالات عملية عن البراندنج وتصميم اللوجو والهوية البصرية.",
+    url: "/blog/ar",
+    type: "website",
+    locale: "ar_EG",
+  },
+};
+
+export default function ArabicBlogIndexPage() {
+  return <BlogIndex lang="ar" />;
+}
