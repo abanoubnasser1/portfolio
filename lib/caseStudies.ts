@@ -224,7 +224,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     summary:
       "A warm, minimal identity for a home decor brand named after the quiet beauty of shadows.",
     challenge:
-      "Zelal sells refined furniture and home accessories, online and in person. Its name, from the Arabic “ظلال” (shadows, shades), promised calm and warmth, and the identity needed to deliver that feeling on a delivery box, a sign and a business card alike.",
+      "Zelal sells refined furniture and home accessories. Its name, from the Arabic “ظلال” (shadows, shades), promised calm and warmth, and the identity needed to deliver that feeling on a delivery box, a sign and a business card alike.",
     idea:
       "Three ideas in one simple shape: shadows, home and the letter Z. Layered roof lines cast shadows on each other, forming a house and a Z at the same time.",
     solution: [
