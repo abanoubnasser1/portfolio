@@ -1,22 +1,21 @@
 "use client";
-
-import { AnimatePresence, motion } from "framer-motion";
+/// <reference types="react/canary" />
+import { ViewTransition } from "react";
 import { usePathname } from "next/navigation";
 
+// Route changes run as React transitions. A tiny marker keyed by the path
+// enters/exits on every navigation, which makes React start a browser View
+// Transition; the whole screen (page, navbar and all) is then captured as one
+// snapshot and blur-faded into the new page. Timing lives in globals.css
+// (::view-transition-*). Browsers without support switch pages instantly.
 export default function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={pathname}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <>
+      <ViewTransition key={pathname}>
+        <span aria-hidden className="pointer-events-none fixed left-0 top-0 h-px w-px opacity-0" />
+      </ViewTransition>
+      {children}
+    </>
   );
 }
