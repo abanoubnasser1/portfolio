@@ -17,7 +17,9 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  const images = post.coverImage ? [{ url: post.coverImage, width: 1600, height: 900 }] : undefined;
+  // Share previews use a 1200x630 JPG next to the cover: LinkedIn does not render WebP previews.
+  const og = post.coverImage?.replace(/cover.webp$/, "og.jpg");
+  const images = og ? [{ url: og, width: 1200, height: 630 }] : undefined;
   const hasArabic = Boolean(getArabicPost(slug));
 
   return {
@@ -41,7 +43,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: post.coverImage ? [post.coverImage] : undefined,
+      images: og ? [og] : undefined,
     },
   };
 }
