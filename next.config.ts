@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
     ],
   },
   reactCompiler: true,
+  // Smooth cross-fade between pages (see components/transition/PageTransition.tsx).
+  experimental: {
+    viewTransition: true,
+  },
 };
 
 

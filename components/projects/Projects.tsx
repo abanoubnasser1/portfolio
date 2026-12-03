@@ -74,7 +74,7 @@ export default function Projects({ limit }: { limit?: number }) {
 
       {hasMore && (
         <div className="mt-16 flex justify-center">
-          <MoreLink href="/work">All {allProjects.length} projects</MoreLink>
+          <MoreLink href="/work">See more work</MoreLink>
         </div>
       )}
     </section>
