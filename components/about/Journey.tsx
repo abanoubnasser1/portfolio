@@ -2,6 +2,12 @@ import Container from "@/components/ui/Container";
 
 const experience = [
   {
+    years: "2025 — 2026",
+    role: "Art Director",
+    org: "DRB · Contract, remote",
+    text: "Set the visual direction for campaigns and content, guiding designers to keep every piece on brand.",
+  },
+  {
     years: "2024 — Now",
     role: "Independent Brand Designer",
     org: "Freelance",
@@ -31,6 +37,12 @@ const experience = [
     org: "On Trend Advertising",
     text: "Social media design, plus content writing and campaign ideas.",
   },
+  {
+    years: "2017 — 2018",
+    role: "Graphic Design Intern",
+    org: "PMA",
+    text: "My first hands-on design experience, where the work started.",
+  },
 ];
 
 const recognition = [
@@ -38,6 +50,7 @@ const recognition = [
   { title: "2nd of 20+ teams", text: "IEEE Victoris 1.0 Designing Competition" },
   { title: "Jury member", text: "Google Solution Challenge, GDSC Mansoura 2023" },
   { title: "Head of Media", text: "Mansoura Motorsport" },
+  { title: "Head of Media", text: "Hult Prize at Mansoura University 2023" },
 ];
 
 function Label({ children }: { children: React.ReactNode }) {
@@ -91,7 +104,7 @@ export default function Journey() {
                 >
                   HarmWare
                 </a>
-                , a team of seven built a connected vehicle-platooning system on embedded Linux. I led the
+                , a Valeo-sponsored team of seven built a connected vehicle-platooning system on embedded Linux. I led the
                 in-vehicle infotainment app.
               </p>
             </div>
