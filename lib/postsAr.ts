@@ -1,6 +1,8 @@
 // Arabic versions of the blog posts, written for readers in Egypt and Saudi Arabia.
 // Keyed by the English post's slug; served at /blog/<slug>/ar.
 
+import { cityPostsAr } from "@/lib/cityPosts";
+
 export interface ArabicPost {
   title: string;
   excerpt: string;
@@ -825,6 +827,7 @@ export const postsAr: Record<string, ArabicPost> = {
 تخطط لهوية بالعربي والإنجليزي؟ [ابدأ مشروعك](/quote) ولنصمم اللغتين معًا.
 `,
   },
+  ...cityPostsAr,
 };
 
 export function getArabicPost(slug: string) {

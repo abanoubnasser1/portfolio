@@ -1,3 +1,5 @@
+import { cityPosts } from "@/lib/cityPosts";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -914,7 +916,8 @@ For businesses in Egypt and the Gulf, bilingual branding is not an extra. It is 
 
 Planning a bilingual identity? [Start a project](/quote) and let us design both languages together.
 `,
-  }
+  },
+  ...cityPosts,
 ];
 
 export function getPostBySlug(slug: string) {
