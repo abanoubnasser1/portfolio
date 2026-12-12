@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import QuoteForm from "@/components/quote/QuoteForm";
 import { packageNameFromSlug } from "@/lib/quote";
+import { getVisitorCurrency } from "@/lib/visitorCurrency";
 
 export const metadata: Metadata = {
   title: "Get a Quote",
@@ -17,6 +18,7 @@ export default async function QuotePage({
 }) {
   const { package: pkg } = await searchParams;
   const initialPackage = packageNameFromSlug(typeof pkg === "string" ? pkg : undefined);
+  const currency = await getVisitorCurrency();
 
   return (
     <main className="mx-auto w-full max-w-[1700px] px-6 pb-20 pt-28 sm:px-10 md:px-20 md:pt-16">
@@ -27,7 +29,7 @@ export default async function QuotePage({
         ← Back to services
       </Link>
 
-      <QuoteForm initialPackage={initialPackage} />
+      <QuoteForm initialPackage={initialPackage} currency={currency} />
     </main>
   );
 }
