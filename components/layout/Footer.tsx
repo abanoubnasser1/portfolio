@@ -15,6 +15,9 @@ export default function Footer() {
             <Link href="/" className="font-syne text-xl font-bold text-white">
               Abanoub Nasser
             </Link>
+            <p lang="ar" dir="rtl" className="mt-1 w-fit font-arabic text-sm text-zinc-500">
+              أبانوب ناصر · مصمم هوية بصرية ومواقع
+            </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
               Brand identities, packaging and websites for businesses that want
               to be remembered.

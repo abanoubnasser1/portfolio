@@ -17,5 +17,6 @@ export const headerLinks = navLinks.filter((l) => l.href !== "/blog");
 export const socialLinks = [
   { href: "https://www.behance.net/abanoubnasser", label: "Behance", handle: "abanoubnasser" },
   { href: "https://instagram.com/abanoubnasser_", label: "Instagram", handle: "@abanoubnasser_" },
+  { href: "https://www.linkedin.com/in/abanoubnasser", label: "LinkedIn", handle: "abanoubnasser" },
   { href: WHATSAPP_URL, label: "WhatsApp", handle: "+20 109 417 2845" },
 ];

@@ -9,12 +9,17 @@ export default function PersonSchema() {
         "@id": `${SITE}/#person`,
         name: "Abanoub Nasser",
         alternateName: "أبانوب ناصر",
-        jobTitle: "Brand Designer",
+        jobTitle: ["Brand Designer", "Computer & Control Systems Engineer"],
+        description:
+          "Brand designer and Computer & Control Systems Engineer in Egypt, designing brand identities, packaging and websites for businesses in Egypt and the Gulf.",
+        address: { "@type": "PostalAddress", addressLocality: "Mansoura", addressCountry: "EG" },
         url: SITE,
         image: `${SITE}/content/profile1.png`,
         sameAs: [
           "https://www.behance.net/abanoubnasser",
           "https://instagram.com/abanoubnasser_",
+          "https://www.linkedin.com/in/abanoubnasser",
+          "https://github.com/abanoubnasser1",
         ],
         knowsAbout: [
           "Brand Identity",
@@ -27,6 +32,7 @@ export default function PersonSchema() {
         alumniOf: {
           "@type": "CollegeOrUniversity",
           name: "Mansoura University, Faculty of Engineering",
+          sameAs: "https://www.mans.edu.eg",
         },
       },
       {
