@@ -11,6 +11,18 @@ const nextConfig: NextConfig = {
     ],
   },
   reactCompiler: true,
+  async redirects() {
+    return [
+      // One address for Google: www and the old /home URL both go to the main site.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.abanoubnasser.com" }],
+        destination: "https://abanoubnasser.com/:path*",
+        permanent: true,
+      },
+      { source: "/home", destination: "/", permanent: true },
+    ];
+  },
   // Smooth cross-fade between pages (see components/transition/PageTransition.tsx).
   experimental: {
     viewTransition: true,
