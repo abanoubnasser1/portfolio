@@ -155,7 +155,7 @@ export const countryPricing: Record<Country, CountryPricing> = {
       },
       {
         q: "هل لديك خبرة مع السوق السعودي؟",
-        a: "نعم. عملت كمصمم جرافيك وبراند أول في Showadz، وهي وكالة سعودية، على هويات بصرية لعملاء سعوديين وخليجيين منهم حيفا، ودرّبت مصممين في الفريق.",
+        a: "نعم. عملت كمصمم جرافيك وبراند أول في Showadz، وهي وكالة سعودية، على هويات بصرية لعلامات سعودية وخليجية، منها حيفا وروابط وعيادات يونيدنتس وروائع الأثاث الفاخر وأكاديمية ماكن وحملة يوم التأسيس لـ Pteam، ودرّبت مصممين في الفريق. وصممت أيضًا لعلامات سعودية مثل تطبيق Foam لخدمات السيارات وTiger Chips.",
       },
       {
         q: "هل تصمم شعارات عربية وإنجليزية؟",
@@ -178,4 +178,20 @@ export const pricingWorkSlugs = [
   "Corelink-technologies",
   "Haifa-VeilsAndHijabs",
   "Q-West",
+];
+
+/** Work for Saudi clients, shown on the Saudi page (Behance case studies). */
+export const saudiWork = [
+  { name: "Haifa", note: "هوية بصرية · Showadz", href: "https://www.behance.net/gallery/204296833/Haifa-Branding" },
+  { name: "Rawabet", note: "هوية بصرية · Showadz", href: "https://www.behance.net/gallery/197675955/Rawabet" },
+  { name: "Unidents Clinics", note: "هوية عيادات أسنان · Showadz", href: "https://www.behance.net/gallery/206059009/Unidents-Clinics" },
+  {
+    name: "Masterpieces of Fine Furnishings",
+    note: "هوية بصرية · Showadz",
+    href: "https://www.behance.net/gallery/196517333/Masterpieces-of-fine-furnishings-Visual-Identity",
+  },
+  { name: "Maken Academy", note: "هوية منصة تعليمية · Showadz", href: "https://www.behance.net/gallery/196435613/Maken-Academy" },
+  { name: "Pteam · يوم التأسيس", note: "حملة · Showadz", href: "https://www.behance.net/gallery/218086297/Pteam-Saudia-Founding-Day" },
+  { name: "Foam", note: "هوية تطبيق خدمات سيارات", href: "https://www.behance.net/gallery/220912065/Foam-Smart-Car-Wash-Detailing-Experience" },
+  { name: "Tiger Chips", note: "تغليف", href: "https://www.behance.net/gallery/175606141/Tiger-Chips-" },
 ];

@@ -8,6 +8,7 @@ import {
   countryPricing,
   otherCountry,
   pricingWorkSlugs,
+  saudiWork,
   type Country,
 } from "@/lib/pricingAr";
 
@@ -156,6 +157,37 @@ export default function ArabicPricing({ country }: { country: Country }) {
           </div>
         </Container>
       </section>
+
+      {country === "saudi-arabia" && (
+        <section aria-labelledby="saudi-work" className="border-t border-zinc-800 py-20 md:py-28">
+          <Container>
+            <h2 id="saudi-work" className="mb-4 text-3xl font-bold text-white md:text-4xl">
+              أعمال لعلامات سعودية
+            </h2>
+            <p className="mb-10 max-w-2xl leading-[1.9] text-zinc-400">
+              مشاريع صممتها لعملاء في المملكة، أغلبها ضمن فريق Showadz. التفاصيل الكاملة على Behance.
+            </p>
+            <ul className="grid grid-cols-1 border-t border-white/10 sm:grid-cols-2">
+              {saudiWork.map((w) => (
+                <li key={w.href} className="border-b border-white/10">
+                  <a
+                    href={w.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 py-5 sm:pe-8"
+                  >
+                    <span>
+                      <span dir="ltr" className="block text-lg font-semibold text-white">{w.name}</span>
+                      <span className="mt-1 block text-sm text-zinc-500">{w.note}</span>
+                    </span>
+                    <span aria-hidden className="text-zinc-500 transition-colors group-hover:text-white">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       {/* FAQ */}
       <section aria-labelledby="faq" className="border-t border-zinc-800 py-20 md:py-28">
