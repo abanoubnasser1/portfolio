@@ -31,6 +31,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
+    // Arabic pricing pages for Egypt and Saudi Arabia, linked to each other and to /services.
+    ...["egypt", "saudi-arabia"].map((c) => ({
+      url: `${baseUrl}/services/${c}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          "ar-EG": `${baseUrl}/services/egypt`,
+          "ar-SA": `${baseUrl}/services/saudi-arabia`,
+          en: `${baseUrl}/services`,
+        },
+      },
+    })),
     { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
     { url: `${baseUrl}/blog/ar`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
     ...projectPages,
