@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { quotePackages, visibleQuoteFields, type QuoteField } from "@/lib/quote";
+import { formatPackagePrice, type Currency } from "@/lib/currency";
 import { googleForms, isGoogleFormReady, submitToGoogleForm } from "@/lib/googleForm";
 
 const WHATSAPP_NUMBER = "201094172845";
@@ -71,7 +72,7 @@ function Choice({
   );
 }
 
-export default function QuoteForm({ initialPackage }: { initialPackage?: string }) {
+export default function QuoteForm({ initialPackage, currency = "EGP" }: { initialPackage?: string; currency?: Currency }) {
   const [answers, setAnswers] = useState<Answers>(
     initialPackage ? { package: initialPackage } : {},
   );
@@ -131,7 +132,7 @@ export default function QuoteForm({ initialPackage }: { initialPackage?: string 
             <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-white/10 pb-6">
               <p className="font-syne text-2xl font-bold text-white">{pkg.name}</p>
               <p className="text-sm text-zinc-400">
-                from <span className="font-syne text-lg font-bold text-white">{pkg.price}</span> EGP
+                from <span className="font-syne text-lg font-bold text-white">{formatPackagePrice(pkg.slug, currency)}</span> {currency}
               </p>
             </div>
           )}

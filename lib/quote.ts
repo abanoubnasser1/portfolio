@@ -19,10 +19,10 @@ export interface QuoteField {
 }
 
 export const quotePackages = [
-  { slug: "logo", name: "Logo Design", price: "5,000" },
-  { slug: "identity", name: "Brand Identity", price: "15,000" },
-  { slug: "brand-website", name: "Brand + Website", price: "30,000" },
-  { slug: "packaging", name: "Packaging Design", price: "4,000" },
+  { slug: "logo", name: "Logo Design" },
+  { slug: "identity", name: "Brand Identity" },
+  { slug: "brand-website", name: "Brand + Website" },
+  { slug: "packaging", name: "Packaging Design" },
 ] as const;
 
 export const NOT_SURE = "Not sure yet";

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import ScrollBlurText from "@/components/text/ScrollBlurText";
 import Container from "@/components/ui/Container";
-import { quotePackages } from "@/lib/quote";
 import { MoreLink } from "@/components/ui/PageHeader";
+import { formatPackagePrice, type Currency } from "@/lib/currency";
 
 type Service = {
+  slug: string;
   title: string;
-  price: string;
   timeline: string;
   description: string;
   includes: string[];
@@ -15,8 +15,8 @@ type Service = {
 
 const services: Service[] = [
   {
+    slug: "logo",
     title: "Logo Design",
-    price: "5,000",
     timeline: "7–10 days",
     description: "A distinctive mark for businesses that need to launch fast.",
     includes: [
@@ -27,8 +27,8 @@ const services: Service[] = [
     ],
   },
   {
+    slug: "identity",
     title: "Brand Identity",
-    price: "15,000",
     timeline: "2–3 weeks",
     description: "A complete visual system your team can use everywhere.",
     includes: [
@@ -40,8 +40,8 @@ const services: Service[] = [
     ],
   },
   {
+    slug: "brand-website",
     title: "Brand + Website",
-    price: "30,000",
     timeline: "4–6 weeks",
     description: "Your identity and a fast website, designed and built as one.",
     includes: [
@@ -54,8 +54,8 @@ const services: Service[] = [
     featured: true,
   },
   {
+    slug: "packaging",
     title: "Packaging Design",
-    price: "4,000",
     timeline: "per product",
     description: "Shelf-ready packaging that sells before anyone reads it.",
     includes: [
@@ -67,10 +67,7 @@ const services: Service[] = [
   },
 ];
 
-const quoteLink = (title: string) => {
-  const slug = quotePackages.find((p) => p.name === title)?.slug;
-  return slug ? `/quote?package=${slug}` : "/quote";
-};
+const quoteLink = (slug: string) => `/quote?package=${slug}`;
 
 // Home page: a card per package without prices, linking to /services.
 function ServicesSummary() {
@@ -153,7 +150,8 @@ function ServicesSummary() {
   );
 }
 
-export default function Services({ compact = false }: { compact?: boolean }) {
+// Prices show in the visitor's currency: EGP in Egypt, SAR in Saudi Arabia, USD elsewhere.
+export default function Services({ compact = false, currency = "EGP" }: { compact?: boolean; currency?: Currency }) {
   if (compact) return <ServicesSummary />;
   return (
     <section id="packages" className="pb-24 md:pb-32">
@@ -186,9 +184,9 @@ export default function Services({ compact = false }: { compact?: boolean }) {
                     Starting from
                   </p>
                   <p className="font-syne mt-2 flex items-baseline gap-2">
-                    <span className="text-5xl font-bold tracking-tight">{s.price}</span>
+                    <span className="text-5xl font-bold tracking-tight">{formatPackagePrice(s.slug, currency)}</span>
                     <span className={`text-sm font-semibold ${dark ? "text-zinc-400" : "text-zinc-600"}`}>
-                      EGP
+                      {currency}
                     </span>
                   </p>
                   <p className={`mt-1 text-xs ${dark ? "text-zinc-500" : "text-zinc-600"}`}>
@@ -208,7 +206,7 @@ export default function Services({ compact = false }: { compact?: boolean }) {
                 </ul>
 
                 <Link
-                  href={quoteLink(s.title)}
+                  href={quoteLink(s.slug)}
                   className={`mt-8 inline-flex items-center justify-center rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition ${
                     dark
                       ? "border border-white/20 text-white hover:border-white/60"
