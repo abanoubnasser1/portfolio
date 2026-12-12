@@ -56,11 +56,13 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              <li lang="ar" dir="rtl" className="mt-2 flex w-fit flex-col gap-3 font-arabic">
-                <Link href="/services/egypt" hrefLang="ar-EG" className={link}>
+              <li className="mt-2 border-t border-white/10 pt-4">
+                <Link href="/services/egypt" hrefLang="ar-EG" lang="ar" className={`${link} block font-arabic`}>
                   الأسعار في مصر
                 </Link>
-                <Link href="/services/saudi-arabia" hrefLang="ar-SA" className={link}>
+              </li>
+              <li>
+                <Link href="/services/saudi-arabia" hrefLang="ar-SA" lang="ar" className={`${link} block font-arabic`}>
                   الأسعار في السعودية
                 </Link>
               </li>
