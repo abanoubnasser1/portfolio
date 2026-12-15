@@ -9,6 +9,7 @@ import BackgroundVideo from "@/components/background/BackgroundVideo";
 import BackToTop from "@/components/layout/BackToTop";
 import CustomCursor from "@/components/layout/CustomCursor";
 import PersonSchema from "@/components/seo/PersonSchema";
+import InspectGuard from "@/components/security/InspectGuard";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
@@ -86,6 +87,7 @@ export default function RootLayout({
        <body className="bg-[#090909] text-white antialiased overflow-x-hidden">
         <GoogleAnalytics />
         <PersonSchema />
+        <InspectGuard />
         <SpeedInsights/>
         <BackgroundVideo />
         <CustomCursor />
