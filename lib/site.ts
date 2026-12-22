@@ -5,6 +5,7 @@ export const WHATSAPP_URL = "https://wa.me/201094172845";
 export const navLinks = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
+  { href: "/tools", label: "Tools" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
