@@ -37,7 +37,7 @@ async function ToolCard({ tool }: { tool: Tool }) {
   return (
     <article
       id={tool.slug}
-      className="grid scroll-mt-28 grid-cols-1 gap-8 rounded-3xl border border-white/10 bg-white/[0.02] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12"
+      className="relative grid scroll-mt-28 grid-cols-1 gap-8 rounded-3xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-white/30 hover:bg-white/[0.04] sm:p-8 lg:grid-cols-2 lg:gap-12"
     >
       <Visual tool={tool} />
 
@@ -45,7 +45,16 @@ async function ToolCard({ tool }: { tool: Tool }) {
         <div className="flex items-center gap-4">
           <Image src={tool.icon} alt="" width={56} height={56} unoptimized style={pixelated} className="h-14 w-14" />
           <div className="min-w-0">
-            <h2 className="font-syne text-3xl font-bold text-white">{tool.name}</h2>
+            <h2 className="font-syne text-3xl font-bold text-white">
+              {/* The whole card opens the tool's page: this link is stretched over it, and Download and GitHub sit
+                  above it. A plain <a>, because that page is a static file outside the app's router. */}
+              <a
+                href={`/${tool.slug}`}
+                className="outline-none after:absolute after:inset-0 after:z-[1] after:rounded-3xl focus-visible:after:outline-2 focus-visible:after:outline-white"
+              >
+                {tool.name}
+              </a>
+            </h2>
             <p className="mt-1 text-sm text-zinc-400">{tool.tagline}</p>
           </div>
         </div>
@@ -64,18 +73,11 @@ async function ToolCard({ tool }: { tool: Tool }) {
         </ul>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          {/* a plain link: the tool's page is a static file outside the app's router */}
-          <a
-            href={`/${tool.slug}`}
-            className="order-last border-b border-white/20 pb-0.5 text-sm text-white transition-colors hover:border-white"
-          >
-            More about {tool.name}
-          </a>
           {release ? (
             <>
               <a
                 href={release.url}
-                className="inline-flex items-center justify-center rounded-full bg-white px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-black transition hover:bg-zinc-200"
+                className="relative z-10 inline-flex items-center justify-center rounded-full bg-white px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-black transition hover:bg-zinc-200"
               >
                 Download<span className="sr-only"> {tool.name}</span>
               </a>
@@ -84,7 +86,7 @@ async function ToolCard({ tool }: { tool: Tool }) {
                 href={`https://github.com/${tool.repo}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-b border-white/20 pb-0.5 text-sm text-white transition-colors hover:border-white"
+                className="relative z-10 border-b border-white/20 pb-0.5 text-sm text-white transition-colors hover:border-white"
               >
                 Source on GitHub
               </a>
