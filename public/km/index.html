@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KM: one mouse and keyboard for two Windows PCs</title>
+<meta name="description" content="Share one mouse and keyboard between two Windows PCs on the same network. Copy and paste between them and send files both ways. Free and encrypted with your PIN.">
+<link rel="canonical" href="https://abanoubnasser.com/km">
+<link rel="icon" href="/tools/km.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f4fb;--card:#fff;--ink:#1e1b4b;--muted:#565b73;--line:#d9dcef;--acc:#4f46e5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#14122e;--card:#1f1c42;--ink:#eeeefc;--muted:#b3b4d6;--line:#38346b;--acc:#8f8cff;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,"Segoe UI",sans-serif;overflow-x:clip}
+.in{max-width:1120px;margin:auto;padding-inline:max(4vw,16px)}
+section{padding-block:clamp(40px,6vw,76px)}
+h1{font-size:clamp(38px,5.6vw,66px);line-height:1.06;letter-spacing:-.025em;font-weight:800;margin:0 auto 16px;max-width:15ch;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;letter-spacing:-.015em;margin:0 0 22px}
+h3{font-size:19px;margin:0 0 4px}
+p{margin:0 0 14px;max-width:62ch}a{color:inherit}
+.hero{background:linear-gradient(100deg,#6d6af6,#4f46e5 60%,#6d3be8);color:#fff;text-align:center;padding-top:clamp(32px,5vw,64px)}
+.hero p{margin-inline:auto}
+.btn{display:inline-block;background:#fff;color:#3730a3;font-weight:800;text-decoration:none;padding:13px 26px;border-radius:12px;margin:8px}
+.src{display:inline-block;padding:13px 8px}.hero .note{font-size:15px;margin-top:8px}
+:focus-visible{outline:3px solid #22c55e;outline-offset:3px}
+.desk{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:860px;margin:32px auto 0}
+.pc{text-align:start}
+.scr{aspect-ratio:16/10;border:clamp(6px,1vw,10px) solid #14122e;background:#c7d2fe;border-radius:14px 0 0 14px;padding:7%;transition:background .25s}
+.pc+.pc .scr{border-radius:0 14px 14px 0}
+.scr i{display:block;height:9%;border-radius:4px;background:#8b93dd;margin-bottom:6%;width:78%}.scr i:nth-child(2){width:92%}.scr i:nth-child(3){width:55%}
+.leg{width:16%;height:clamp(22px,4vw,40px);background:#14122e;margin:auto}.foot{width:42%;height:8px;border-radius:8px 8px 0 0;background:#14122e;margin:auto}
+.cur{position:absolute;left:0;top:0;width:clamp(26px,4vw,38px);filter:drop-shadow(0 3px 4px #0005);pointer-events:none;will-change:transform}
+.pc.on .scr{background:#fff}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px}
+.feat{list-style:none;margin:0;padding:0}.feat li{padding:16px 0;border-top:1px solid var(--line)}.feat p{margin:0;color:var(--muted);font-size:16px}
+.pick{display:grid;grid-template:repeat(3,72px)/repeat(3,minmax(0,1fr));gap:8px;max-width:400px}
+.pick button{font:inherit;font-size:15px;border:2px dashed var(--line);border-radius:12px;background:var(--card);color:var(--muted);cursor:pointer}
+.pick button:hover{border-color:var(--acc)}.pick button[aria-pressed=true]{border:2px solid var(--acc);background:var(--acc);color:var(--bg);font-weight:600}
+.pick b{grid-area:2/2;display:grid;place-items:center;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px}
+.white{background:var(--card)}
+ol{margin:0;padding-inline-start:1.3em;max-width:64ch}ol li{margin-bottom:10px}li::marker{color:var(--acc);font-weight:800}
+kbd{font:600 15px Consolas,monospace;border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap;background:var(--bg)}
+.small{color:var(--muted);font-size:15px;margin-top:18px}
+footer{background:#14122e;color:#eeeefc;font-size:15px;padding-block:26px}footer p{margin:0 0 6px;max-width:none}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abanoub Nasser">
+<meta property="og:title" content="KM: one mouse and keyboard for two Windows PCs">
+<meta property="og:description" content="Share one mouse and keyboard between two Windows PCs on the same network. Copy and paste between them and send files both ways. Free and encrypted with your PIN.">
+<meta property="og:url" content="https://abanoubnasser.com/km">
+<meta property="og:image" content="https://abanoubnasser.com/km/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "KM", "description": "Share one mouse and keyboard between two Windows PCs on the same network. Copy and paste between them and send files both ways. Free and encrypted with your PIN.", "url": "https://abanoubnasser.com/km", "image": "https://abanoubnasser.com/km/og.png", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "downloadUrl": "https://github.com/abanoubnasser1/KM/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Abanoub Nasser", "url": "https://abanoubnasser.com"}}</script>
+</head>
+<body>
+<header class="hero"><div class="in">
+<h1>One mouse and keyboard for two PCs</h1>
+<p>Push the mouse off the edge of one screen and it lands on the other computer, as if the two were side by side.</p>
+<a class="btn" href="https://github.com/abanoubnasser1/KM/releases/latest">Download for Windows</a>
+<a class="src" href="https://github.com/abanoubnasser1/KM">Source on GitHub</a>
+<p class="note">Free. For two Windows PCs on the same network.</p>
+<div class="desk" aria-hidden="true">
+<div class="pc on"><div class="scr"><i></i><i></i><i></i></div><div class="leg"></div><div class="foot"></div></div>
+<div class="pc"><div class="scr"><i></i><i></i><i></i></div><div class="leg"></div><div class="foot"></div></div>
+<svg class="cur" viewBox="0 0 24 30"><path d="M2 2v22l6-5 4 9 4-2-4-9h8z" fill="#fff" stroke="#14122e" stroke-width="2" stroke-linejoin="round"/></svg>
+</div>
+</div></header>
+<main>
+<section><div class="in lead">
+<div><h2>Neither PC is in charge</h2><p>The same program runs on both. Any mouse can go to either screen, and any keyboard types on whichever PC the mouse is on.</p><p>They find each other on your network, and you choose where the second one sits. Change your mind while KM is running and the other PC adjusts by itself.</p></div>
+<div><div class="pick" role="group" aria-label="Where the other PC sits"><button style="grid-area:1/2" aria-pressed="false">Above</button><button style="grid-area:2/1" aria-pressed="false">Left</button><b>This PC</b><button style="grid-area:2/3" aria-pressed="true">Right</button><button style="grid-area:3/2" aria-pressed="false">Below</button></div><p class="small" id="edge" aria-live="polite">Push the mouse off the right edge to reach it.</p></div>
+</div></section>
+<section class="white"><div class="in">
+<h2>More than the mouse goes across</h2>
+<ul class="feat">
+<li><h3>Copy here, paste there</h3><p>Text you copy on one PC is ready to paste on the other.</p></li>
+<li><h3>Files and folders, both ways</h3><p>Drag them in, pick them, or press <kbd>Ctrl+Alt+C</kbd> after copying. They arrive in Downloads\KM, ready to paste.</p></li>
+<li><h3>Encrypted with your PIN</h3><p>Type the same PIN on both PCs. Everything sent between them is encrypted with it.</p></li>
+<li><h3>A way back at any time</h3><p><kbd>Ctrl+Alt+Q</kbd> brings the mouse and keyboard home.</p></li>
+</ul></div></section>
+<section><div class="in">
+<h2>Set it up on both PCs</h2>
+<ol><li>Download KM-Setup and extract the whole zip.</li><li>Double-click <b>Install KM.cmd</b>. If Python is missing, it is installed for you, with no administrator rights.</li><li>Type the same PIN on both PCs and choose where the other one sits.</li><li>When Windows asks about the firewall, allow KM on private networks.</li></ol>
+<p class="small">The program's interface is in Arabic.</p>
+</div></section>
+</main>
+<footer><div class="in"><p>Made by <a href="https://abanoubnasser.com/">Abanoub Nasser</a>, who designs brands and builds websites.</p><p>More free tools: <a href="/stay-here">Stay Here</a>, <a href="/bob">Bob &amp; Noga</a>, or <a href="/tools">all of them</a>.</p></div></footer>
+<script>
+// The cursor follows the visitor's mouse over the two screens; otherwise it crosses back and forth by itself.
+const desk=document.querySelector('.desk'),cur=document.querySelector('.cur'),pcs=[...document.querySelectorAll('.pc')];
+let x=.3,y=.35,until=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function put(){cur.style.transform=`translate(${x*desk.clientWidth}px,${y*desk.clientHeight}px)`;pcs[0].classList.toggle('on',x<.5);pcs[1].classList.toggle('on',x>=.5)}
+desk.onpointermove=e=>{const r=desk.getBoundingClientRect();x=(e.clientX-r.left)/r.width;y=Math.min((e.clientY-r.top)/r.height,.75);until=performance.now()+1500;put()};
+function tick(t){if(t>until){const a=t/1700,tx=.5-.27*Math.cos(a),ty=.36+.1*Math.sin(a*1.6);x+=(tx-x)*.06;y+=(ty-y)*.06;put()}requestAnimationFrame(tick)}
+put();if(!still)requestAnimationFrame(tick);
+document.querySelectorAll('.pick button').forEach((b,_,all)=>b.onclick=()=>{all.forEach(o=>o.setAttribute('aria-pressed',o===b));document.getElementById('edge').textContent=`Push the mouse off the ${{Above:'top',Below:'bottom'}[b.textContent]||b.textContent.toLowerCase()} edge to reach it.`});
+</script>
+</body>
+</html>

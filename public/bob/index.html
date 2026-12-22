@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob &amp; Noga: a pixel-art desktop assistant for Windows</title>
+<meta name="description" content="A free pixel-art assistant for Windows who speaks Egyptian Arabic, reads you the morning briefing, plays your music and lives in an apartment on your wallpaper.">
+<link rel="canonical" href="https://abanoubnasser.com/bob">
+<link rel="icon" href="/tools/bob.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Jersey+10&display=swap">
+<style>
+:root{--bg:#1d1a2e;--card:#2a2640;--line:#4a4468;--ink:#f4efe6;--mute:#bdb6d4;--acc:#ffcb47;--pink:#ff9ec7;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.sw{font-family:"Jersey 10","DM Sans",sans-serif}
+.in{max-width:1160px;margin:auto;padding-inline:max(4vw,16px)}
+section{padding-block:clamp(40px,6vw,80px)}
+h1{font-weight:400;font-size:clamp(60px,8.4vw,104px);line-height:.84;margin:0 0 18px}
+h2{font-weight:400;font-size:clamp(42px,5vw,60px);line-height:.95;margin:0 0 24px}
+h3{font-weight:400;font-size:32px;line-height:1;margin:0 0 6px}
+p{margin:0 0 14px;max-width:60ch}a{color:inherit}img{display:block;max-width:100%;height:auto}
+.px{image-rendering:pixelated}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:32px;align-items:center;padding-block:clamp(28px,4vw,56px)}
+.btn{display:inline-block;background:var(--acc);color:#1d1a2e;font-weight:400;font-size:27px;line-height:1.2;text-decoration:none;padding:12px 24px;box-shadow:0 5px 0 #a97a12;margin:8px 14px 8px 0}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a97a12}
+.src{display:inline-block;padding:10px 0}
+.note{font-size:15px;color:var(--mute);margin-top:12px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.house{display:grid;margin:0}.house img{grid-area:1/1;width:100%;transition:opacity .6s}
+.house .n{opacity:0}.night .house .n{opacity:1}.night .house .d{opacity:0}
+.sw{justify-self:center;background:var(--card);color:var(--ink);border:3px solid var(--line);font-size:23px;padding:7px 18px;min-height:46px;cursor:pointer;margin-top:4px}
+.sw:hover{border-color:var(--acc)}
+.floor{background:var(--card)}
+.day{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.day p{margin:0;font-size:16px;color:var(--mute)}
+.noga{background:var(--pink);color:#3a1027}.noga .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.noga img{width:clamp(130px,20vw,220px)}.noga p{margin:0}
+.keys{margin:0;max-width:760px}.keys div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:2px solid var(--line)}
+.keys dt{font-weight:700;white-space:nowrap}.keys dd{margin:0;text-align:end;color:var(--mute)}
+ol{margin:0;padding-inline-start:1.3em;max-width:62ch}li::marker{color:var(--acc);font-weight:700}ol li{margin-bottom:10px}
+footer{border-top:3px solid var(--line);padding-block:26px;font-size:15px;color:var(--mute)}footer p{margin:0 0 6px;max-width:none}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.day,.noga .in{grid-template-columns:minmax(0,1fr)}.keys div{flex-wrap:wrap;gap:0 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abanoub Nasser">
+<meta property="og:title" content="Bob &amp; Noga: a pixel-art desktop assistant for Windows">
+<meta property="og:description" content="A free pixel-art assistant for Windows who speaks Egyptian Arabic, reads you the morning briefing, plays your music and lives in an apartment on your wallpaper.">
+<meta property="og:url" content="https://abanoubnasser.com/bob">
+<meta property="og:image" content="https://abanoubnasser.com/bob/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bob & Noga", "description": "A free pixel-art assistant for Windows who speaks Egyptian Arabic, reads you the morning briefing, plays your music and lives in an apartment on your wallpaper.", "url": "https://abanoubnasser.com/bob", "image": "https://abanoubnasser.com/bob/og.png", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "downloadUrl": "https://github.com/abanoubnasser1/bob/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Abanoub Nasser", "url": "https://abanoubnasser.com"}}</script>
+</head>
+<body>
+<header class="in hero">
+<div>
+<h1>Bob lives on your desktop</h1>
+<p>He strolls above your taskbar, drinks his coffee and reads you the morning briefing out loud in Egyptian Arabic. When no apps are open, your wallpaper turns into his apartment.</p>
+<a class="btn" href="https://github.com/abanoubnasser1/bob/releases/latest">Download for Windows</a>
+<a class="src" href="https://github.com/abanoubnasser1/bob">Source on GitHub</a>
+<p class="note">Free. Windows 10 and 11, 64-bit. Voice needs a free Gemini key.</p>
+</div>
+<div style="display:grid">
+<div class="house"><img class="d px" src="/bob/day.png" width="968" height="712" alt="Bob in his isometric pixel-art apartment with his golden retriever and a Christmas tree"><img class="n px" src="/bob/night.png" width="968" height="712" alt="" aria-hidden="true"></div>
+<button class="sw" type="button" aria-pressed="false">Turn off the lights</button>
+</div>
+</header>
+<main>
+<section class="floor"><div class="in">
+<h2>What a day with Bob looks like</h2>
+<ul class="day">
+<li><h3>Morning briefing</h3><p>Weather, matches, news and the mail that matters, told the way a friend would tell it.</p></li>
+<li><h3>Music on request</h3><p>Spotify, YouTube Music and SoundCloud links in one playlist. Name a mood and he builds a mix.</p></li>
+<li><h3>Match day</h3><p>He wears your team's shirt, shows the live score and calls the goals.</p></li>
+<li><h3>Find that file</h3><p>Search every drive as you type, or ask him a question and get the answer in his bubble.</p></li>
+<li><h3>Focus time</h3><p>Pomodoro sessions, and he complains if you open YouTube.</p></li>
+<li><h3>Game time</h3><p>He notices the game, closes background apps and stays out of the way.</p></li>
+</ul></div></section>
+<section class="noga"><div class="in">
+<img class="px" src="/bob/noga.png" width="256" height="256" alt="Noga, in pixel art">
+<div><h2>Or move in with Noga</h2><p>She has her own look, her own voice and a blush-toned apartment with two white ducks. Her briefing swaps football for beauty, art, music, coffee and a painting of the day.</p></div>
+</div></section>
+<section><div class="in">
+<h2>Call him from anywhere</h2>
+<dl class="keys"><div><dt>Ctrl+Shift+Space</dt><dd>Talk to Bob</dd></div><div><dt>Ctrl+Alt+D</dt><dd>Dictate into any app</dd></div><div><dt>Ctrl+Alt+T</dt><dd>Dictate and translate</dd></div><div><dt>Ctrl+Alt+P</dt><dd>Tighten the selected prompt</dd></div></dl>
+</div></section>
+<section class="floor"><div class="in">
+<h2>Moving in</h2>
+<ol><li>Download the installer and run it. Nothing else has to be installed first. It isn't code-signed, so Windows may show a SmartScreen warning.</li><li>Pick Bob or Noga.</li><li>Add your name, your city and a free Gemini key if you want voice.</li></ol>
+<p class="note">Your settings, passwords and his memory of you stay on your PC. When you use an online feature, what it needs goes to that service, such as Gemini for voice.</p>
+</div></section>
+</main>
+<footer><div class="in"><p>Made by <a href="https://abanoubnasser.com/">Abanoub Nasser</a>, who designs brands and builds websites.</p><p>More free tools: <a href="/stay-here">Stay Here</a>, <a href="/km">KM</a>, or <a href="/tools">all of them</a>.</p></div></footer>
+<script>
+const b=document.querySelector('.sw');b.onclick=()=>{const n=document.body.classList.toggle('night');b.setAttribute('aria-pressed',n);b.textContent=n?'Let the sun in':'Turn off the lights'};
+</script>
+</body>
+</html>

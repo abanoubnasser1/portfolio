@@ -1,7 +1,7 @@
 // The programs listed on /tools. Files stay in each repo's GitHub releases: the page always offers the
 // newest one, and a program whose repo is still private shows "Coming soon" until it's made public.
 export type Tool = {
-  slug: string;
+  slug: string; // also the address of its own page: /<slug>, from public/<slug>/index.html
   name: string;
   tagline: string;
   description: string;

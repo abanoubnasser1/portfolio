@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
 import { posts } from "@/lib/posts";
 import { postsAr } from "@/lib/postsAr";
+import { tools } from "@/lib/tools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://abanoubnasser.com";
@@ -30,6 +31,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    })),
+    // Each tool's own page (public/<slug>/index.html).
+    ...tools.map((t) => ({
+      url: `${baseUrl}/${t.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
     // Arabic pricing pages for Egypt and Saudi Arabia, linked to each other and to /services.
     ...["egypt", "saudi-arabia"].map((c) => ({

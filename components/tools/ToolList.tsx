@@ -64,6 +64,13 @@ async function ToolCard({ tool }: { tool: Tool }) {
         </ul>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          {/* a plain link: the tool's page is a static file outside the app's router */}
+          <a
+            href={`/${tool.slug}`}
+            className="order-last border-b border-white/20 pb-0.5 text-sm text-white transition-colors hover:border-white"
+          >
+            More about {tool.name}
+          </a>
           {release ? (
             <>
               <a

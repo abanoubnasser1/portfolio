@@ -11,9 +11,9 @@ const nextConfig: NextConfig = {
     ],
   },
   reactCompiler: true,
-  // Stay Here's own page is a plain HTML file in public/stay-here.
+  // Each tool's own page is a plain HTML file in public/<slug>, in the style of the tool itself.
   async rewrites() {
-    return [{ source: "/stay-here", destination: "/stay-here/index.html" }];
+    return ["bob", "km", "stay-here"].map((slug) => ({ source: `/${slug}`, destination: `/${slug}/index.html` }));
   },
   async redirects() {
     return [
