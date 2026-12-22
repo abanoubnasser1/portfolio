@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
     ],
   },
   reactCompiler: true,
+  // Stay Here's own page is a plain HTML file in public/stay-here.
+  async rewrites() {
+    return [{ source: "/stay-here", destination: "/stay-here/index.html" }];
+  },
   async redirects() {
     return [
       // One address for Google: www and the old /home URL both go to the main site.

@@ -58,6 +58,32 @@ export const tools: Tool[] = [
     asset: /^KM-Setup-.*\.zip$/,
     icon: "/tools/km.png",
   },
+  {
+    slug: "stay-here",
+    name: "Stay Here",
+    tagline: "Your iPhone on your PC screen, at its real size",
+    description:
+      "Your iPhone's screen sits on the Windows desktop as if you had put the phone there, at the same physical size. Click to tap, scroll with the wheel and type on your keyboard, over USB or Wi-Fi. Nothing to install on the phone.",
+    features: [
+      "Live video and full control on iOS 27",
+      "Cable once to pair, then Wi-Fi",
+      "Finds the iPhone on your network by itself",
+      "A check-up that tells you how to fix connection problems",
+      "Drag it anywhere, on any monitor, and it keeps its real size",
+    ],
+    requirements:
+      "Windows 10 or 11, 64-bit, with Apple Devices installed. iOS 17.4 or newer, with Developer Mode on. The interface is in Arabic.",
+    note: "The installer isn't code-signed, so Windows may show a SmartScreen warning.",
+    repo: "abanoubnasser1/stay-here",
+    asset: /^Stay-Here-Setup-.*\.exe$/,
+    icon: "/tools/stay-here.png",
+    image: {
+      src: "/tools/stay-here-desk.png",
+      alt: "A desk with an iPhone standing next to a monitor that shows the same iPhone at the same size",
+      width: 968,
+      height: 712,
+    },
+  },
 ];
 
 export type Release = { version: string; size?: string; url: string };
