@@ -4,8 +4,13 @@ import { getPostBySlug } from "@/lib/posts";
 import { postsAr, getArabicPost } from "@/lib/postsAr";
 import PostArticle from "@/components/blog/PostArticle";
 
+// Re-render hourly so scheduled posts appear on their date without a redeploy.
+export const revalidate = 3600;
+
 export function generateStaticParams() {
-  return Object.keys(postsAr).map((slug) => ({ slug }));
+  return Object.keys(postsAr)
+    .filter((slug) => getPostBySlug(slug))
+    .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({

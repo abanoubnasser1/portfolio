@@ -1,4 +1,5 @@
 import { cityPosts } from "@/lib/cityPosts";
+import { scheduledPosts } from "@/lib/scheduledPosts";
 
 export interface BlogPost {
   slug: string;
@@ -918,14 +919,27 @@ Planning a bilingual identity? [Start a project](/quote) and let us design both 
 `,
   },
   ...cityPosts,
+  ...scheduledPosts,
 ];
 
+// A post goes live on its date (UTC). Preview deployments and local builds
+// show every post, so drafts can be checked before they publish.
+export function isPublished(post: BlogPost) {
+  if (process.env.VERCEL_ENV !== "production") return true;
+  return post.date <= new Date().toISOString().slice(0, 10);
+}
+
+export function getPublishedPosts() {
+  return posts.filter(isPublished);
+}
+
 export function getPostBySlug(slug: string) {
-  return posts.find((p) => p.slug === slug);
+  const post = posts.find((p) => p.slug === slug);
+  return post && isPublished(post) ? post : undefined;
 }
 
 export function getSortedPosts() {
-  return [...posts].sort(
+  return getPublishedPosts().sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 }

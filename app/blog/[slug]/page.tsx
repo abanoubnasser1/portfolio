@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { posts, getPostBySlug } from "@/lib/posts";
+import { getPublishedPosts, getPostBySlug } from "@/lib/posts";
 import { getArabicPost } from "@/lib/postsAr";
 import PostArticle from "@/components/blog/PostArticle";
 
+// Re-render hourly so scheduled posts appear on their date without a redeploy.
+export const revalidate = 3600;
+
 export function generateStaticParams() {
-  return posts.map((post) => ({ slug: post.slug }));
+  return getPublishedPosts().map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({

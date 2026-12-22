@@ -1,8 +1,11 @@
 import { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
-import { posts } from "@/lib/posts";
+import { getPublishedPosts } from "@/lib/posts";
 import { postsAr } from "@/lib/postsAr";
 import { tools } from "@/lib/tools";
+
+// Re-render hourly so scheduled posts appear on their date without a redeploy.
+export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://abanoubnasser.com";
@@ -15,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Each post in English, plus its Arabic version where one exists, linked to each other with hreflang.
-  const blogPages: MetadataRoute.Sitemap = posts.flatMap((post) => {
+  const blogPages: MetadataRoute.Sitemap = getPublishedPosts().flatMap((post) => {
     const en = `${baseUrl}/blog/${post.slug}`;
     const ar = `${en}/ar`;
     const hasAr = post.slug in postsAr;

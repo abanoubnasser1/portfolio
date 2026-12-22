@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import BlogIndex from "@/components/blog/BlogIndex";
 
+// Re-render hourly so scheduled posts appear on their date without a redeploy.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Blog",
   description:
