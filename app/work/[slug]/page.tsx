@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, getProjectBySlug } from "@/lib/projects";
 import { getCaseStudy } from "@/lib/caseStudies";
-import { testimonials } from "@/lib/testimonials";
+import { showTestimonials, testimonials } from "@/lib/testimonials";
 import ProjectPageEffects from "@/components/work/ProjectPageEffects";
 
 const SITE = "https://abanoubnasser.com";
@@ -74,7 +74,7 @@ export default async function ProjectPage({
   const index = projects.findIndex((p) => p.slug === slug);
   const next = projects[(index + 1) % projects.length];
   const more = projects.filter((p) => p.slug !== slug && p.slug !== next.slug).slice(0, 3);
-  const testimonial = cs?.testimonialId ? testimonials.find((t) => t.id === cs.testimonialId) : undefined;
+  const testimonial = showTestimonials && cs?.testimonialId ? testimonials.find((t) => t.id === cs.testimonialId) : undefined;
   const gallery = project.gallery ?? [];
 
   const schema = {

@@ -1,3 +1,5 @@
+import type { Currency } from "./currency";
+
 // Questions for the quick quote request (/quote).
 // The same list builds the Google Form (scripts/build-google-form-script.ts).
 
@@ -174,9 +176,36 @@ const packageFields: QuoteField[] = [
   },
 ];
 
+// Budget ranges scale with each currency's package prices (lib/currency.ts).
+// The currency is part of the answer, so it is clear in WhatsApp and the sheet.
+const budgetRanges: Record<Currency, string[]> = {
+  EGP: ["Under 10,000 EGP", "10,000 – 20,000 EGP", "20,000 – 40,000 EGP", "40,000+ EGP"],
+  SAR: ["Under 3,000 SAR", "3,000 – 6,000 SAR", "6,000 – 12,000 SAR", "12,000+ SAR"],
+  USD: ["Under 1,000 USD", "1,000 – 2,000 USD", "2,000 – 4,000 USD", "4,000+ USD"],
+};
+const currencyAr: Record<Currency, string> = { EGP: "بالجنيه", SAR: "بالريال", USD: "بالدولار" };
+const phoneExample: Record<Currency, string> = {
+  EGP: "01xxxxxxxxx",
+  SAR: "05xxxxxxxx",
+  USD: "With country code, e.g. +971 5x xxx xxxx",
+};
+
+function localize(f: QuoteField, currency: Currency): QuoteField {
+  if (f.id === "budget")
+    return {
+      ...f,
+      labelEn: `${f.labelEn} (${currency})`,
+      labelAr: `${f.labelAr} (${currencyAr[currency]})`,
+      options: [...budgetRanges[currency], NOT_SURE],
+    };
+  if (f.id === "phone") return { ...f, placeholder: phoneExample[currency] };
+  return f;
+}
+
 /** Fields to show for the selected package, with options filtered for that package. */
-export function visibleQuoteFields(selectedPackage?: string): QuoteField[] {
+export function visibleQuoteFields(selectedPackage?: string, currency: Currency = "EGP"): QuoteField[] {
   return quoteFields
+    .map((f) => localize(f, currency))
     .filter((f) => !f.packages || (selectedPackage && f.packages.includes(selectedPackage)))
     .map((f) => {
       const hidden = selectedPackage ? f.hiddenOptions?.[selectedPackage] : undefined;
@@ -262,12 +291,12 @@ export const quoteFields: QuoteField[] = [
   },
   {
     id: "budget",
-    short: "Budget (EGP)",
-    labelEn: "Your budget (EGP)",
-    labelAr: "الميزانية (بالجنيه)",
+    short: "Budget",
+    labelEn: "Your budget",
+    labelAr: "الميزانية",
     type: "single_choice",
     required: true,
-    options: ["Under 10,000", "10,000 – 20,000", "20,000 – 40,000", "40,000+", "Not sure yet"],
+    // Options and currency come from the visitor's country: see localize().
   },
   {
     id: "phone",
@@ -276,7 +305,6 @@ export const quoteFields: QuoteField[] = [
     labelAr: "رقم الواتساب",
     type: "tel",
     required: true,
-    placeholder: "01xxxxxxxxx",
   },
   {
     id: "notes",

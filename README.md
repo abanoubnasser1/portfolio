@@ -130,7 +130,7 @@ Pushing to `main` deploys to Vercel automatically.
 | :-- | :-- |
 | Case studies | `lib/projects.ts` |
 | Blog posts | `lib/posts.ts` |
-| Testimonials | `lib/testimonials.ts` |
+| Testimonials (hidden until real ones are added) | `lib/testimonials.ts` |
 | Service cards & prices | `components/services/Services.tsx` |
 | Quote questions & prices | `lib/quote.ts` |
 | Brand questionnaire | `lib/questionnaire.ts` |

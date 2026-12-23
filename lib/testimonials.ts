@@ -6,6 +6,10 @@ export interface Testimonial {
   avatar?: string;
 }
 
+// Placeholder quotes, not from real clients: keep them off the site.
+// Replace them with real ones before setting this to true.
+export const showTestimonials: boolean = false;
+
 export const testimonials: Testimonial[] = [
   {
     id: "1",

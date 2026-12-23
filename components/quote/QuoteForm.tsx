@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { quotePackages, visibleQuoteFields, type QuoteField } from "@/lib/quote";
+import { trackEvent } from "@/lib/gtag";
 import { formatPackagePrice, type Currency } from "@/lib/currency";
 import { googleForms, isGoogleFormReady, submitToGoogleForm } from "@/lib/googleForm";
 
@@ -78,11 +79,35 @@ export default function QuoteForm({ initialPackage, currency = "EGP" }: { initia
   );
   const [errors, setErrors] = useState<string[]>([]);
   const [step, setStep] = useState<"form" | "sending" | "summary">("form");
-  const fields = visibleQuoteFields(answers.package as string | undefined);
+  const fields = visibleQuoteFields(answers.package as string | undefined, currency);
+
+  // Analytics: which questions get answered, and where people stop.
+  const answered = useRef<string[]>([]);
+  const finished = useRef(false);
+  const leadSent = useRef(false); // editing and resending is still one lead
+  const packageSlug = quotePackages.find((p) => p.name === answers.package)?.slug ?? "not_sure";
+
+  useEffect(() => {
+    const onLeave = () => {
+      if (finished.current || !answered.current.length) return;
+      finished.current = true;
+      trackEvent("quote_abandon", { last_field: answered.current.at(-1), answered: answered.current.length });
+    };
+    window.addEventListener("pagehide", onLeave);
+    return () => {
+      window.removeEventListener("pagehide", onLeave);
+      onLeave();
+    };
+  }, []);
 
   const set = (id: string, v: string | string[]) => {
     setAnswers((a) => ({ ...a, [id]: v }));
     setErrors((e) => e.filter((x) => x !== id));
+    if (!answered.current.includes(id)) {
+      if (!answered.current.length) trackEvent("quote_start", { currency });
+      answered.current.push(id);
+      trackEvent("quote_field", { field: id, position: answered.current.length });
+    }
   };
 
   function validate() {
@@ -101,6 +126,7 @@ export default function QuoteForm({ initialPackage, currency = "EGP" }: { initia
     const missing = validate();
     if (missing.length) {
       setErrors(missing);
+      trackEvent("quote_error", { field: missing[0], missing: missing.length });
       document.getElementById(`q-${missing[0]}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -109,6 +135,18 @@ export default function QuoteForm({ initialPackage, currency = "EGP" }: { initia
     if (isGoogleFormReady(googleForms.quote)) {
       const flat = Object.fromEntries(fields.map((f) => [f.id, answerText(f, answers)]));
       await submitToGoogleForm(googleForms.quote, flat).catch(() => {});
+    }
+    finished.current = true;
+    const lead = { form: "quote", package: packageSlug, currency };
+    if (!leadSent.current) {
+      leadSent.current = true;
+      trackEvent("quote_submit", {
+        ...lead,
+        budget: answers.budget,
+        timeline: answers.timeline,
+        stage: answers.stage,
+      });
+      trackEvent("generate_lead", lead);
     }
     setStep("summary");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -155,6 +193,8 @@ export default function QuoteForm({ initialPackage, currency = "EGP" }: { initia
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
             href={waLink}
+            data-track="own"
+            onClick={() => trackEvent("quote_whatsapp_click", { package: packageSlug, currency })}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-4 text-sm font-semibold text-black transition hover:brightness-95"
@@ -166,7 +206,10 @@ export default function QuoteForm({ initialPackage, currency = "EGP" }: { initia
           </a>
           <button
             type="button"
-            onClick={() => setStep("form")}
+            onClick={() => {
+              trackEvent("quote_edit");
+              setStep("form");
+            }}
             className="rounded-full border border-white/20 px-7 py-4 text-sm font-semibold text-white transition hover:border-white/50"
           >
             Edit answers

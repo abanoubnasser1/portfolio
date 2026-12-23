@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { questionnaireSections, QuestionnaireField } from "@/lib/questionnaire";
 import Link from "next/link";
 
 type FormValue = string | string[];
 type FormState = Record<string, FormValue>;
 
+import { trackEvent } from "@/lib/gtag";
 import { googleForms, submitToGoogleForm } from "@/lib/googleForm";
 
 function Field({
@@ -182,6 +183,8 @@ export default function BrandQuestionnaire() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorFieldIds, setErrorFieldIds] = useState<string[]>([]);
 
+  const started = useRef(false);
+
   const section = questionnaireSections[stepIndex];
   const isLastStep = stepIndex === questionnaireSections.length - 1;
 
@@ -190,6 +193,10 @@ export default function BrandQuestionnaire() {
   }, [stepIndex]);
 
   function handleChange(id: string, value: FormValue) {
+    if (!started.current) {
+      started.current = true;
+      trackEvent("questionnaire_start");
+    }
     setFormData((prev) => ({ ...prev, [id]: value }));
     setErrorFieldIds((prev) => prev.filter((fieldId) => fieldId !== id));
   }
@@ -216,6 +223,7 @@ export default function BrandQuestionnaire() {
       return;
     }
     setErrorFieldIds([]);
+    trackEvent("questionnaire_step", { step: stepIndex + 1, section: section.title });
     setStepIndex((i) => Math.min(i + 1, questionnaireSections.length - 1));
   }
 
@@ -255,8 +263,10 @@ export default function BrandQuestionnaire() {
     try {
       await submitToGoogleForm(googleForms.questionnaire, answers);
       setStatus("success");
+      trackEvent("questionnaire_submit");
     } catch {
       setStatus("error");
+      trackEvent("questionnaire_error");
     }
   }
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Faq from "@/components/services/Faq";
 import Container from "@/components/ui/Container";
 import { WHATSAPP_URL } from "@/lib/site";
 import { getProjectBySlug } from "@/lib/projects";
@@ -195,17 +196,7 @@ export default function ArabicPricing({ country }: { country: Country }) {
           <h2 id="faq" className="mb-10 text-3xl font-bold text-white md:text-4xl">
             أسئلة شائعة
           </h2>
-          <div className="max-w-3xl divide-y divide-white/10 border-y border-white/10">
-            {c.faq.map((f) => (
-              <details key={f.q} className="group py-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-white">
-                  {f.q}
-                  <span aria-hidden className="text-zinc-500 transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-4 leading-[2] text-zinc-400">{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <Faq items={c.faq} arabic />
           {country === "egypt" && (
             <p className="mt-8 text-sm text-zinc-500">
               اقرأ أكتر:{" "}

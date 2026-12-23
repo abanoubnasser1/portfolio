@@ -13,6 +13,7 @@ import InspectGuard from "@/components/security/InspectGuard";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import BehaviorTracker from "@/components/analytics/BehaviorTracker";
 import MotionProvider from "@/components/providers/MotionProvider";
 import Navbar from "@/components/layout/Navbar";
 import ScrollReveal from "@/components/providers/ScrollReveal";
@@ -86,6 +87,7 @@ export default function RootLayout({
     <MotionProvider>
        <body className="bg-[#090909] text-white antialiased overflow-x-hidden">
         <GoogleAnalytics />
+        <BehaviorTracker />
         <PersonSchema />
         <InspectGuard />
         <SpeedInsights/>

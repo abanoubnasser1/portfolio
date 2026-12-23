@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { trackEvent } from "@/lib/gtag";
 import { googleForms, submitToGoogleForm } from "@/lib/googleForm";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -11,6 +12,7 @@ const fieldClass =
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const started = useRef(false);
   const [emailError, setEmailError] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -27,9 +29,12 @@ export default function ContactForm() {
         message: String(data.get("message") ?? ""),
       });
       setStatus("success");
+      trackEvent("contact_submit");
+      trackEvent("generate_lead", { form: "contact" });
       form.reset();
     } catch {
       setStatus("error");
+      trackEvent("contact_error");
     }
   }
 
@@ -43,6 +48,11 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
+      onInput={() => {
+        if (started.current) return;
+        started.current = true;
+        trackEvent("contact_start");
+      }}
       className="mt-8 flex w-full min-w-0 max-w-2xl flex-col gap-4 sm:mt-10"
     >
       <div className="flex w-full min-w-0 flex-col gap-4 sm:flex-row">

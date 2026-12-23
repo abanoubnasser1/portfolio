@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import About from "@/components/about/About";
 import Journey from "@/components/about/Journey";
 import Testimonials from "@/components/testimonials/Testimonials";
+import { showTestimonials } from "@/lib/testimonials";
 import LogoMarquee from "@/components/clients/LogoMarquee";
 import Contact from "@/components/contact/Contact";
 
@@ -18,7 +19,7 @@ export default function AboutPage() {
     <main>
       <About full />
       <Journey />
-      <Testimonials />
+      {showTestimonials && <Testimonials />}
       <LogoMarquee />
       <Contact compact />
     </main>

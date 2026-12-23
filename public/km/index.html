@@ -99,5 +99,6 @@ function tick(t){if(t>until){const a=t/1700,tx=.5-.27*Math.cos(a),ty=.36+.1*Math
 put();if(!still)requestAnimationFrame(tick);
 document.querySelectorAll('.pick button').forEach((b,_,all)=>b.onclick=()=>{all.forEach(o=>o.setAttribute('aria-pressed',o===b));document.getElementById('edge').textContent=`Push the mouse off the ${{Above:'top',Below:'bottom'}[b.textContent]||b.textContent.toLowerCase()} edge to reach it.`});
 </script>
+<script src="/tool-analytics.js" defer></script>
 </body>
 </html>

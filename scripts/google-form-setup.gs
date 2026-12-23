@@ -333,7 +333,7 @@ const FORMS = {
   {
     "id": "budget",
     "section": "",
-    "title": "Your budget (EGP) / الميزانية (بالجنيه)",
+    "title": "Your budget / الميزانية",
     "help": "",
     "long": false
   },

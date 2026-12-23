@@ -19,11 +19,14 @@ export default function Hero() {
           NASSER
           <span className="sr-only"> — Brand Identity &amp; Website Designer</span>
         </h1>
-        <p className="mb-8 text-xs uppercase tracking-[0.25em] text-zinc-600 text-center sm:text-sm sm:tracking-[0.35em]">
-          Brand Designer
+        <p className="mb-8 text-xs uppercase tracking-[0.25em] text-zinc-400 text-center sm:text-sm sm:tracking-[0.35em]">
+          Brand &amp; Website Designer
         </p>
         <p className="mx-auto mt-8 max-w-md text-sm text-center font-syne font-semibold leading-[1.6] tracking-tight sm:max-w-none sm:text-base">
           Turn your business into a Memorable Brand.
+        </p>
+        <p className="mx-auto mt-3 max-w-xl text-balance text-center text-sm leading-relaxed text-zinc-300 sm:text-base">
+          Logos, brand identities, packaging and websites for businesses in Egypt, Saudi Arabia and the Gulf.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
