@@ -8,6 +8,7 @@ type FormValue = string | string[];
 type FormState = Record<string, FormValue>;
 
 import { trackEvent } from "@/lib/gtag";
+import Honeypot from "@/components/ui/Honeypot";
 import { googleForms, submitToGoogleForm } from "@/lib/googleForm";
 
 function Field({
@@ -184,6 +185,7 @@ export default function BrandQuestionnaire() {
   const [errorFieldIds, setErrorFieldIds] = useState<string[]>([]);
 
   const started = useRef(false);
+  const trap = useRef<HTMLInputElement>(null);
 
   const section = questionnaireSections[stepIndex];
   const isLastStep = stepIndex === questionnaireSections.length - 1;
@@ -261,6 +263,7 @@ export default function BrandQuestionnaire() {
     }
 
     try {
+      if (trap.current?.value) throw new Error("spam");
       await submitToGoogleForm(googleForms.questionnaire, answers);
       setStatus("success");
       trackEvent("questionnaire_submit");
@@ -289,6 +292,7 @@ export default function BrandQuestionnaire() {
 
   return (
     <form onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl">
+      <Honeypot ref={trap} />
       <div className="mb-10">
         <p className="mb-2 text-xs uppercase tracking-[0.3em] text-zinc-500">
           Section {stepIndex + 1} of {questionnaireSections.length}

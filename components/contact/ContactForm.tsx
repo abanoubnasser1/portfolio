@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/gtag";
+import Honeypot from "@/components/ui/Honeypot";
 import { googleForms, submitToGoogleForm } from "@/lib/googleForm";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -13,6 +14,7 @@ const fieldClass =
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const started = useRef(false);
+  const trap = useRef<HTMLInputElement>(null);
   const [emailError, setEmailError] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -23,6 +25,7 @@ export default function ContactForm() {
     const data = new FormData(form);
 
     try {
+      if (trap.current?.value) throw new Error("spam");
       await submitToGoogleForm(googleForms.contact, {
         name: String(data.get("name") ?? ""),
         email: String(data.get("email") ?? ""),
@@ -55,6 +58,7 @@ export default function ContactForm() {
       }}
       className="mt-8 flex w-full min-w-0 max-w-2xl flex-col gap-4 sm:mt-10"
     >
+      <Honeypot ref={trap} />
       <div className="flex w-full min-w-0 flex-col gap-4 sm:flex-row">
         <div className="min-w-0 flex-1">
           <label htmlFor="contact-name" className={labelClass}>Name</label>

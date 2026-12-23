@@ -5,6 +5,7 @@ import Link from "next/link";
 import { quotePackages, visibleQuoteFields, type QuoteField } from "@/lib/quote";
 import { trackEvent } from "@/lib/gtag";
 import { formatPackagePrice, type Currency } from "@/lib/currency";
+import Honeypot from "@/components/ui/Honeypot";
 import { googleForms, isGoogleFormReady, submitToGoogleForm } from "@/lib/googleForm";
 
 const WHATSAPP_NUMBER = "201094172845";
@@ -84,6 +85,7 @@ export default function QuoteForm({ initialPackage, currency = "EGP" }: { initia
   // Analytics: which questions get answered, and where people stop.
   const answered = useRef<string[]>([]);
   const finished = useRef(false);
+  const trap = useRef<HTMLInputElement>(null);
   const leadSent = useRef(false); // editing and resending is still one lead
   const packageSlug = quotePackages.find((p) => p.name === answers.package)?.slug ?? "not_sure";
 
@@ -130,15 +132,16 @@ export default function QuoteForm({ initialPackage, currency = "EGP" }: { initia
       document.getElementById(`q-${missing[0]}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+    const spam = !!trap.current?.value;
     setStep("sending");
     // Saving to Google is best-effort: the WhatsApp message is the main channel.
-    if (isGoogleFormReady(googleForms.quote)) {
+    if (!spam && isGoogleFormReady(googleForms.quote)) {
       const flat = Object.fromEntries(fields.map((f) => [f.id, answerText(f, answers)]));
       await submitToGoogleForm(googleForms.quote, flat).catch(() => {});
     }
     finished.current = true;
     const lead = { form: "quote", package: packageSlug, currency };
-    if (!leadSent.current) {
+    if (!spam && !leadSent.current) {
       leadSent.current = true;
       trackEvent("quote_submit", {
         ...lead,
@@ -224,6 +227,7 @@ export default function QuoteForm({ initialPackage, currency = "EGP" }: { initia
 
   return (
     <form onSubmit={handleSubmit} noValidate className="mx-auto w-full max-w-2xl space-y-10">
+      <Honeypot ref={trap} />
       <div>
         <p className="mb-4 text-xs uppercase tracking-[0.35em] text-zinc-500">Get a quote</p>
         <h1 className="font-syne text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-white">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { PDFDocumentProxy } from "pdfjs-dist";
+import type { PDFDocumentLoadingTask, PDFDocumentProxy } from "pdfjs-dist";
 
 type PageSize = { width: number; height: number };
 
@@ -17,7 +17,7 @@ export default function GuidelineViewer({ src, title }: { src: string; title: st
 
   useEffect(() => {
     let cancelled = false;
-    let loaded: PDFDocumentProxy | null = null;
+    let loading: PDFDocumentLoadingTask | null = null;
     (async () => {
       try {
         const pdfjs = await import("pdfjs-dist");
@@ -25,7 +25,8 @@ export default function GuidelineViewer({ src, title }: { src: string; title: st
           "pdfjs-dist/build/pdf.worker.min.mjs",
           import.meta.url,
         ).toString();
-        loaded = await pdfjs.getDocument({ url: src }).promise;
+        loading = pdfjs.getDocument({ url: src });
+        const loaded = await loading.promise;
         const all: PageSize[] = [];
         for (let n = 1; n <= loaded.numPages; n++) {
           const vp = (await loaded.getPage(n)).getViewport({ scale: 1 });
@@ -41,7 +42,7 @@ export default function GuidelineViewer({ src, title }: { src: string; title: st
     })();
     return () => {
       cancelled = true;
-      loaded?.destroy();
+      loading?.destroy();
     };
   }, [src]);
 
