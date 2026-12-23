@@ -2,6 +2,7 @@
 // Keyed by the English post's slug; served at /blog/<slug>/ar.
 
 import { cityPostsAr } from "@/lib/cityPosts";
+import { scheduledPostsAr } from "@/lib/scheduledPosts";
 
 export interface ArabicPost {
   title: string;
@@ -828,6 +829,7 @@ export const postsAr: Record<string, ArabicPost> = {
 `,
   },
   ...cityPostsAr,
+  ...scheduledPostsAr,
 };
 
 export function getArabicPost(slug: string) {
