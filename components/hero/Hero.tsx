@@ -1,3 +1,4 @@
+import { WHATSAPP_URL } from "@/lib/site";
 import ScrollIndicator from "./ScrollIndicator";
 
 export default function Hero() {
@@ -37,12 +38,23 @@ export default function Hero() {
             Start your project
           </a>
           <a
-            href="#work"
-            className="rounded-full border border-white/20 px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            View work
+            <span aria-hidden className="h-2 w-2 rounded-full bg-[#25D366]" />
+            WhatsApp me
           </a>
         </div>
+        <p className="mt-5 text-center">
+          <a
+            href="#work"
+            className="text-xs uppercase tracking-[0.25em] text-zinc-500 underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            View work ↓
+          </a>
+        </p>
       </div>
 
       <ScrollIndicator />
