@@ -7,7 +7,6 @@ import ScrollProvider from "@/components/providers/ScrollProvider";
 import PageTransition from "@/components/transition/PageTransition";
 import BackgroundVideo from "@/components/background/BackgroundVideo";
 import BackToTop from "@/components/layout/BackToTop";
-import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import CustomCursor from "@/components/layout/CustomCursor";
 import PersonSchema from "@/components/seo/PersonSchema";
 import InspectGuard from "@/components/security/InspectGuard";
@@ -95,7 +94,6 @@ export default function RootLayout({
         <BackgroundVideo />
         <CustomCursor />
         <BackToTop />
-        <WhatsAppButton />
         <Navbar />
 
         <PageTransition>

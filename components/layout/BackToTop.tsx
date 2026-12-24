@@ -41,7 +41,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white text-black shadow-lg transition-transform hover:scale-105 sm:bottom-8 sm:right-8 md:bottom-28 sm:h-14 sm:w-14"
+          className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white text-black shadow-lg transition-transform hover:scale-105 sm:bottom-8 sm:right-8 sm:h-14 sm:w-14"
         >
           <svg
             width="18"
