@@ -40,7 +40,7 @@ export default function PersonSchema() {
         "@id": `${SITE}/#service`,
         name: "Abanoub Nasser — Brand & Web Design",
         url: SITE,
-        image: `${SITE}/og-image.png`,
+        image: `${SITE}/og-image.jpg`,
         email: "contact@abanoubnasser.com",
         founder: { "@id": `${SITE}/#person` },
         priceRange: "EGP 4,000 – 30,000+",

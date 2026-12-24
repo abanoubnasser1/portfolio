@@ -4,10 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, getProjectBySlug } from "@/lib/projects";
 import { getCaseStudy } from "@/lib/caseStudies";
+import { SITE, breadcrumbs } from "@/lib/seo";
 import { showTestimonials, testimonials } from "@/lib/testimonials";
 import ProjectPageEffects from "@/components/work/ProjectPageEffects";
 
-const SITE = "https://abanoubnasser.com";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -23,6 +23,8 @@ export async function generateMetadata({
   if (!project) return {};
   const cs = getCaseStudy(slug);
   const description = cs?.summary ?? project.description;
+  // Small 1200x630 JPG: WhatsApp skips large files, and the originals are up to 3.5 MB.
+  const shareImage = `/projects/og/${project.slug}.jpg`;
 
   return {
     title: `${project.title} — Case Study`,
@@ -32,14 +34,14 @@ export async function generateMetadata({
       title: `${project.title} | Abanoub Nasser`,
       description,
       url: `/work/${project.slug}`,
-      images: [{ url: project.image }],
+      images: [{ url: shareImage, width: 1200, height: 630, alt: project.title }],
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
       title: project.title,
       description,
-      images: [project.image],
+      images: [shareImage],
     },
   };
 }
@@ -94,7 +96,10 @@ export default async function ProjectPage({
       <ProjectPageEffects />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([
+            schema,
+            breadcrumbs([["Home", "/"], ["Work", "/work"], [name, `/work/${project.slug}`]]),
+          ]).replace(/</g, "\\u003c") }}
       />
 
       {/* Intro */}

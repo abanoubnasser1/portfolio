@@ -2,6 +2,8 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Markdown from "@/components/blog/Markdown";
 import LangToggle, { type Lang } from "@/components/blog/LangToggle";
+import RelatedPosts from "@/components/blog/RelatedPosts";
+import { SITE, breadcrumbs } from "@/lib/seo";
 import type { BlogPost } from "@/lib/posts";
 
 const text = {
@@ -18,9 +20,10 @@ export function articleSchema(post: BlogPost, lang: Lang, title: string, excerpt
     description: excerpt,
     inLanguage: lang,
     datePublished: post.date,
-    image: post.coverImage ? `https://abanoubnasser.com${post.coverImage}` : undefined,
-    url: `https://abanoubnasser.com${path}`,
-    author: { "@type": "Person", name: "Abanoub Nasser", url: "https://abanoubnasser.com" },
+    image: post.coverImage ? `${SITE}${post.coverImage.replace(/cover.webp$/, "og.jpg")}` : undefined,
+    url: `${SITE}${path}`,
+    mainEntityOfPage: `${SITE}${path}`,
+    author: { "@type": "Person", "@id": `${SITE}/#person`, name: "Abanoub Nasser", url: "https://abanoubnasser.com" },
   };
 }
 
@@ -47,7 +50,14 @@ export default function PostArticle({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleSchema(post, lang, title, excerpt)).replace(/</g, "\\u003c"),
+          __html: JSON.stringify([
+            articleSchema(post, lang, title, excerpt),
+            breadcrumbs([
+              [ar ? "الرئيسية" : "Home", "/"],
+              [ar ? "المدونة" : "Blog", t.list],
+              [title, ar ? `/blog/${post.slug}/ar` : `/blog/${post.slug}`],
+            ]),
+          ]).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -90,6 +100,7 @@ export default function PostArticle({
           <div>
             <Markdown content={content} lang={lang} />
           </div>
+          <RelatedPosts slug={post.slug} lang={lang} />
         </article>
       </Container>
     </main>

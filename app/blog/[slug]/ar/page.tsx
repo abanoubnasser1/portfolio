@@ -28,7 +28,7 @@ export async function generateMetadata({
   const images = og ? [{ url: og, width: 1200, height: 630 }] : undefined;
 
   return {
-    title: ar.title,
+    title: { absolute: ar.title },
     description: ar.excerpt,
     alternates: {
       canonical: `/blog/${slug}/ar`,

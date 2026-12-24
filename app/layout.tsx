@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { shareImages } from "@/lib/seo";
 import { geist, syne, ibmPlexArabic } from "./fonts";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import AnimationProvider from "@/components/providers/AnimationProvider";
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     description: "Brand identities, logos, packaging and websites that make businesses memorable.",
     url: "https://abanoubnasser.com",
     siteName: "Abanoub Nasser",
-    images: [{ url: "/og-image.png" }],
+    images: shareImages,
     locale: "en_US",
     type: "website",
   },
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Abanoub Nasser",
     description: "Brand identities, logos, packaging and websites that make businesses memorable.",
-    images: ["/og-image.png"],
+    images: ["/og-image.jpg"],
   },
   icons: {
     icon: "/favicon.ico",

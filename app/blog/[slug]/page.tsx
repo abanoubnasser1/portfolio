@@ -26,7 +26,7 @@ export async function generateMetadata({
   const hasArabic = Boolean(getArabicPost(slug));
 
   return {
-    title: post.title,
+    title: { absolute: post.title },
     description: post.excerpt,
     alternates: {
       canonical: `/blog/${post.slug}`,

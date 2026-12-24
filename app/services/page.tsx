@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImages } from "@/lib/seo";
 import PageHeader from "@/components/ui/PageHeader";
 import Services from "@/components/services/Services";
 import StackingProcess from "@/components/process/StackingProcess";
@@ -10,14 +11,14 @@ import { currencyNames } from "@/lib/currency";
 import { getVisitorCurrency } from "@/lib/visitorCurrency";
 
 export const metadata: Metadata = {
-  title: "Services & Pricing",
+  title: "Logo & Brand Identity Design Prices",
   description:
     "Logo design, brand identity, brand + website and packaging design packages, with clear starting prices.",
   alternates: {
     canonical: "/services",
     languages: { en: "/services", "ar-EG": "/services/egypt", "ar-SA": "/services/saudi-arabia", "x-default": "/services" },
   },
-  openGraph: { title: "Services & Pricing | Abanoub Nasser", url: "/services", type: "website" },
+  openGraph: { title: "Logo & Brand Identity Design Prices | Abanoub Nasser", url: "/services", type: "website", images: shareImages },
 };
 
 export default async function ServicesPage() {

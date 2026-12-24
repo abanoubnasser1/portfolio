@@ -4,6 +4,7 @@ import Faq from "@/components/services/Faq";
 import Container from "@/components/ui/Container";
 import { WHATSAPP_URL } from "@/lib/site";
 import { getProjectBySlug } from "@/lib/projects";
+import { getArabicPost } from "@/lib/postsAr";
 import {
   arabicPackages,
   countryPricing,
@@ -14,6 +15,11 @@ import {
 } from "@/lib/pricingAr";
 
 const SITE = "https://abanoubnasser.com";
+// Articles that answer what clients in each country search for before they ask for a price.
+const guides: Record<Country, string[]> = {
+  egypt: ["how-much-does-a-logo-cost-in-egypt", "brand-identity-designer-cairo"],
+  "saudi-arabia": ["logo-brand-identity-design-riyadh", "branding-jeddah-guide", "bilingual-arabic-english-brand-identity"],
+};
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 // Arabic services & pricing page for one country, with FAQ and Service structured data.
@@ -197,14 +203,18 @@ export default function ArabicPricing({ country }: { country: Country }) {
             أسئلة شائعة
           </h2>
           <Faq items={c.faq} arabic />
-          {country === "egypt" && (
-            <p className="mt-8 text-sm text-zinc-500">
-              اقرأ أكتر:{" "}
-              <Link href="/blog/how-much-does-a-logo-cost-in-egypt/ar" className="text-zinc-300 underline underline-offset-4 hover:text-white">
-                كم تكلفة تصميم اللوجو في مصر؟
-              </Link>
-            </p>
-          )}
+          <div className="mt-10 text-sm text-zinc-500">
+            <p className="mb-3">{country === "egypt" ? "اقرأ أكتر:" : "اقرأ المزيد:"}</p>
+            <ul className="space-y-2">
+              {guides[country].map((slug) => (
+                <li key={slug}>
+                  <Link href={`/blog/${slug}/ar`} className="text-zinc-300 underline underline-offset-4 hover:text-white">
+                    {getArabicPost(slug).title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 

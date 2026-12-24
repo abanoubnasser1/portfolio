@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projectPages: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${baseUrl}/work/${project.slug}`,
-    lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -27,25 +26,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return hasAr ? [{ url: en, ...base }, { url: ar, ...base }] : [{ url: en, ...base }];
   });
 
+  // Dates only where they are true: Google ignores lastmod on sites where every page says "today".
+  const latestPost = getPublishedPosts().map((p) => p.date).sort().at(-1);
+
   return [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: baseUrl, changeFrequency: "weekly", priority: 1 },
     ...["work", "services", "tools", "about", "contact"].map((p) => ({
       url: `${baseUrl}/${p}`,
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
     // Each tool's own page (public/<slug>/index.html).
     ...tools.map((t) => ({
       url: `${baseUrl}/${t.slug}`,
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     // Arabic pricing pages for Egypt and Saudi Arabia, linked to each other and to /services.
     ...["egypt", "saudi-arabia"].map((c) => ({
       url: `${baseUrl}/services/${c}`,
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.9,
       alternates: {
@@ -56,8 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
-    { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
-    { url: `${baseUrl}/blog/ar`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
+    { url: `${baseUrl}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.6 },
+    { url: `${baseUrl}/blog/ar`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.6 },
     ...projectPages,
     ...blogPages,
   ];

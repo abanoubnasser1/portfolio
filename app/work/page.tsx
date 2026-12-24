@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { shareImages } from "@/lib/seo";
 import PageHeader from "@/components/ui/PageHeader";
 import Projects from "@/components/projects/Projects";
 import LogoMarquee from "@/components/clients/LogoMarquee";
 import Contact from "@/components/contact/Contact";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Brand Identity & Packaging Portfolio",
   description:
     "Brand identity, packaging and website case studies by Abanoub Nasser, for clients in Egypt and the Gulf.",
   alternates: { canonical: "/work" },
-  openGraph: { title: "Work | Abanoub Nasser", url: "/work", type: "website" },
+  openGraph: { title: "Brand Identity & Packaging Portfolio | Abanoub Nasser", url: "/work", type: "website", images: shareImages },
 };
 
 export default function WorkPage() {

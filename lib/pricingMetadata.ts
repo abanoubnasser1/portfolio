@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImages } from "@/lib/seo";
 import { countryPricing, type Country } from "@/lib/pricingAr";
 
 // Metadata for the Arabic pricing pages, with hreflang between Egypt, Saudi Arabia and the English page.
@@ -22,7 +23,7 @@ export function pricingMetadata(country: Country): Metadata {
       url: c.path,
       type: "website",
       locale: c.locale,
-      images: [{ url: "/og-image.png" }],
+      images: shareImages,
     },
   };
 }
