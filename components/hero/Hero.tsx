@@ -1,4 +1,3 @@
-import { WHATSAPP_URL } from "@/lib/site";
 import ScrollIndicator from "./ScrollIndicator";
 
 export default function Hero() {
@@ -26,25 +25,12 @@ export default function Hero() {
         <p className="mx-auto mt-8 max-w-md text-sm text-center font-syne font-semibold leading-[1.6] tracking-tight sm:max-w-none sm:text-base">
           Turn your business into a Memorable Brand.
         </p>
-        <p className="mx-auto mt-3 max-w-xl text-balance text-center text-sm leading-relaxed text-zinc-300 sm:text-base">
-          Logos, brand identities, packaging and websites for businesses in Egypt, Saudi Arabia and the Gulf.
-        </p>
-
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <a
             href="/quote"
             className="rounded-full bg-white px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-black transition hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Start your project
-          </a>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            <span aria-hidden className="h-2 w-2 rounded-full bg-[#25D366]" />
-            WhatsApp me
           </a>
         </div>
         <p className="mt-5 text-center">

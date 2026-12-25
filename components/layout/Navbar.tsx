@@ -6,27 +6,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { EMAIL, headerLinks, navLinks, socialLinks } from "@/lib/site";
 
-// The same page in the other language, or the Arabic services page (/ar picks the country).
-function languageLink(pathname: string) {
-  const blog = pathname.match(/^\/blog(\/[^/]+)??(\/ar)?$/);
-  if (blog) {
-    const base = `/blog${blog[1] ?? ""}`;
-    return blog[2] ? { href: base, lang: "en" } : { href: `${base}/ar`, lang: "ar" };
-  }
-  if (/^\/services\/(egypt|saudi-arabia)$/.test(pathname)) return { href: "/services", lang: "en" };
-  return { href: "/ar", lang: "ar" };
-}
-
-function LanguageLink({ pathname, className }: { pathname: string; className: string }) {
-  const { href, lang } = languageLink(pathname);
-  // A plain <a>: /ar is a redirect, which the app router should not prefetch.
-  return (
-    <a href={href} hrefLang={lang} lang={lang} data-track="language" className={`${className} ${lang === "ar" ? "font-arabic" : ""}`}>
-      {lang === "ar" ? "عربي" : "English"}
-    </a>
-  );
-}
-
 export default function Navbar({ home = false }: { home?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -125,10 +104,6 @@ export default function Navbar({ home = false }: { home?: boolean }) {
             );
           })}
           <div className="ml-3 flex items-center gap-2 xl:absolute xl:right-10 xl:ml-0 xl:gap-4">
-            <LanguageLink
-              pathname={pathname}
-              className="px-2 py-2 text-sm text-secondary transition-colors hover:text-white"
-            />
             <Link
               href="/quote"
               className="whitespace-nowrap rounded-full bg-white px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-black transition hover:bg-zinc-200 lg:px-5"
@@ -213,10 +188,6 @@ export default function Navbar({ home = false }: { home?: boolean }) {
               >
                 Get a quote
               </Link>
-              <LanguageLink
-                pathname={pathname}
-                className="rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white"
-              />
             </div>
 
             <div className="mt-auto pt-6">
