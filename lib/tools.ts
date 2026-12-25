@@ -97,7 +97,7 @@ export const tools: Tool[] = [
       "Separate settings for each app, and layers with Ctrl, Alt and Shift",
       "Shortcuts, programs, PowerShell and multi-step actions",
     ],
-    requirements: "Windows 10 or 11, 64-bit, with a Precision Touchpad. The interface is in English and Arabic.",
+    requirements: "A 64-bit Windows 10 or 11 laptop from any maker, unless its touchpad is an older kind. The interface is in English and Arabic.",
     note: "The installer isn't code-signed, so Windows may show a SmartScreen warning.",
     repo: "abanoubnasser1/advanced-trackpad",
     asset: /^Advanced-Trackpad-Setup-.*\.exe$/,
