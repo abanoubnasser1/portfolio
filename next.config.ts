@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   // Each tool's own page is a plain HTML file in public/<slug>, in the style of the tool itself.
   async rewrites() {
-    return ["bob", "km", "stay-here", "advanced-trackpad"].map((slug) => ({ source: `/${slug}`, destination: `/${slug}/index.html` }));
+    return ["bob", "km", "stay-here", "AdvancedTrackpad"].map((slug) => ({ source: `/${slug}`, destination: `/${slug}/index.html` }));
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

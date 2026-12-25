@@ -25,7 +25,7 @@ Every project gets a fixed quote after a short discovery call.
 - [Bob & Noga: a pixel-art desktop assistant](https://abanoubnasser.com/bob)
 - [KM: one mouse and keyboard for two Windows PCs](https://abanoubnasser.com/km)
 - [Stay Here: an iPhone on the PC screen at its real size](https://abanoubnasser.com/stay-here)
-- [Advanced Trackpad: touchpad edges and corners as controls on Windows](https://abanoubnasser.com/advanced-trackpad)
+- [Advanced Trackpad: touchpad edges and corners as controls on Windows](https://abanoubnasser.com/AdvancedTrackpad)
 - [About Abanoub](https://abanoubnasser.com/about)
 - [Blog on branding and logo design](https://abanoubnasser.com/blog)
 - [Blog in Arabic](https://abanoubnasser.com/blog/ar)

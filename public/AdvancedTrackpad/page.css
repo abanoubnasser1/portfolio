@@ -1,6 +1,6 @@
-@font-face{font-family:"Lama Sans";src:url(/advanced-trackpad/app/fonts/lama-light.woff2) format("woff2");ascent-override:80.5%;descent-override:20.5%;font-weight:300;font-display:swap}
-@font-face{font-family:"Lama Sans";src:url(/advanced-trackpad/app/fonts/lama-regular.woff2) format("woff2");ascent-override:80.5%;descent-override:20.5%;font-weight:400;font-display:swap}
-@font-face{font-family:"Lama Sans";src:url(/advanced-trackpad/app/fonts/lama-medium.woff2) format("woff2");ascent-override:80.5%;descent-override:20.5%;font-weight:500;font-display:swap}
+@font-face{font-family:"Lama Sans";src:url(/AdvancedTrackpad/app/fonts/lama-light.woff2) format("woff2");ascent-override:80.5%;descent-override:20.5%;font-weight:300;font-display:swap}
+@font-face{font-family:"Lama Sans";src:url(/AdvancedTrackpad/app/fonts/lama-regular.woff2) format("woff2");ascent-override:80.5%;descent-override:20.5%;font-weight:400;font-display:swap}
+@font-face{font-family:"Lama Sans";src:url(/AdvancedTrackpad/app/fonts/lama-medium.woff2) format("woff2");ascent-override:80.5%;descent-override:20.5%;font-weight:500;font-display:swap}
 :root{--ink:#e9eaf2;--dim:#b4b9d1;--lit:#6f8cff;--pale:#dfe4ff;--rim:inset 0 0 0 1px #aab6ff2e,inset 0 1px 0 #ccd4ff59,inset 0 -1px 0 #aab6ff40;--pad:max(5vw,20px);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;background:#000}

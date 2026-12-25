@@ -123,8 +123,8 @@ if (!matchMedia("(hover: hover)").matches) { const o = new IntersectionObserver(
     io.disconnect();
     const f = document.createElement("iframe");
     f.title = "Advanced Trackpad's settings window";
-    const html = await (await fetch("/advanced-trackpad/app/index.html")).text();
-    f.srcdoc = html.replace(/(href|src)="/g, '$1="/advanced-trackpad/app/');
+    const html = await (await fetch("/AdvancedTrackpad/app/index.html")).text();
+    f.srcdoc = html.replace(/(href|src)="/g, '$1="/AdvancedTrackpad/app/');
     fit.append(f);
     const size = () => { const small = fit.clientWidth < 840, k = small ? 1 : fit.clientWidth / 1120; f.style.width = (small ? fit.clientWidth : 1120) + "px"; f.style.height = (small ? 760 : 720) + "px"; f.style.transform = `scale(${k})`; };
     size(); new ResizeObserver(size).observe(fit);

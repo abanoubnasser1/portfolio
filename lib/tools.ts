@@ -85,7 +85,7 @@ export const tools: Tool[] = [
     },
   },
   {
-    slug: "advanced-trackpad",
+    slug: "AdvancedTrackpad",
     name: "Advanced Trackpad",
     tagline: "Your touchpad's edges and corners, put to work",
     description:

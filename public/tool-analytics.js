@@ -1,4 +1,4 @@
-// Google Analytics for the tool pages (/bob, /km, /stay-here, /advanced-trackpad), which are plain
+// Google Analytics for the tool pages (/bob, /km, /stay-here, /AdvancedTrackpad), which are plain
 // HTML outside the app. Same property as components/analytics/GoogleAnalytics.tsx.
 (function () {
   var id = "G-DVFH651BDN";
