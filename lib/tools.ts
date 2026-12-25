@@ -109,6 +109,32 @@ export const tools: Tool[] = [
       height: 720,
     },
   },
+  {
+    slug: "deb-runner",
+    name: "Deb Runner",
+    tagline: "Linux programs on Windows, from a .deb file",
+    description:
+      "Drop a .deb file on it and get a desktop icon that opens the program in an ordinary window. It sets up a small Linux container the first time, then reuses it for every program after that.",
+    features: [
+      "Finds and installs the libraries each package asks for",
+      "Puts the program's own icon on your desktop",
+      "Your Windows fonts and folders are there inside the program",
+      "One container for everything, so it's only set up once",
+      "Open or remove what you installed from one list",
+    ],
+    requirements:
+      "Windows 11, or Windows 10 21H2 or newer, 64-bit, with 4 GB free. Some Linux programs won't work, such as ones that need hardware drivers. The interface is in Arabic.",
+    note: "The program isn't code-signed, so Windows may show a SmartScreen warning.",
+    repo: "abanoubnasser1/deb-runner",
+    asset: /^Deb-Runner-.*\.exe$/,
+    icon: "/tools/deb-runner.png",
+    image: {
+      src: "/tools/deb-runner-app.png",
+      alt: "Deb Runner's window: an orange shipping container with a .deb file on its doors, and two installed programs stacked beside it",
+      width: 900,
+      height: 610,
+    },
+  },
 ];
 
 export type Release = { version: string; size?: string; url: string };

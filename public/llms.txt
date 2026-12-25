@@ -26,6 +26,7 @@ Every project gets a fixed quote after a short discovery call.
 - [KM: one mouse and keyboard for two Windows PCs](https://abanoubnasser.com/km)
 - [Stay Here: an iPhone on the PC screen at its real size](https://abanoubnasser.com/stay-here)
 - [Advanced Trackpad: touchpad edges and corners as controls on Windows](https://abanoubnasser.com/AdvancedTrackpad)
+- [Deb Runner: Linux .deb programs on Windows](https://abanoubnasser.com/deb-runner)
 - [About Abanoub](https://abanoubnasser.com/about)
 - [Blog on branding and logo design](https://abanoubnasser.com/blog)
 - [Blog in Arabic](https://abanoubnasser.com/blog/ar)

@@ -42,7 +42,7 @@ function trackLink(a: HTMLAnchorElement) {
   if (first === "work" && second) return trackEvent("project_open", { project: second, link_location });
   if (first === "guidelines") return trackEvent("guidelines_open", { project: second, link_location });
   if (first === "blog" && second && second !== "ar") return trackEvent("blog_open", { post: second, link_location });
-  if (["bob", "km", "stay-here", "AdvancedTrackpad"].includes(first)) return trackEvent("tool_open", { tool: first, link_location });
+  if (["bob", "km", "stay-here", "AdvancedTrackpad", "deb-runner"].includes(first)) return trackEvent("tool_open", { tool: first, link_location });
   if (link_location === "header" || link_location === "mobile_menu")
     return trackEvent("nav_click", { destination: url.pathname, link_location });
 }
