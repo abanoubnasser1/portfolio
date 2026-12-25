@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced Trackpad: put the edges of your Windows touchpad to work</title>
+<meta name="description" content="Slide the edges of your Windows touchpad for volume, brightness, seeking and tracks. Give every corner, finger and app its own action. Free, for Windows 10 and 11.">
+<link rel="canonical" href="https://abanoubnasser.com/advanced-trackpad">
+<link rel="icon" href="/tools/advanced-trackpad.png">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abanoub Nasser">
+<meta property="og:title" content="Advanced Trackpad: put the edges of your Windows touchpad to work">
+<meta property="og:description" content="Slide the edges for volume, brightness, seeking and tracks. Give every corner, finger and app its own action. Free.">
+<meta property="og:url" content="https://abanoubnasser.com/advanced-trackpad">
+<meta property="og:image" content="https://abanoubnasser.com/advanced-trackpad/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Advanced Trackpad","description":"Turns the edges and corners of a Windows touchpad into controls.","url":"https://abanoubnasser.com/advanced-trackpad","image":"https://abanoubnasser.com/advanced-trackpad/og.png","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Abanoub Nasser","url":"https://abanoubnasser.com"}}</script>
+<link rel="preload" href="/advanced-trackpad/app/fonts/lama-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/advanced-trackpad/page.css">
+</head>
+<body>
+<a class="skip" href="#edges">Skip to the gestures</a>
+<header class="nav glass"><a class="logo" href="#top"><span class="mark"></span>Advanced Trackpad</a>
+  <nav aria-label="Page"><a href="#edges">Edges</a><a href="#corners">Corners</a><a href="#feel">Feel</a><a href="#app">The app</a><a href="#faq">FAQ</a></nav>
+  <a class="btn small" href="https://github.com/abanoubnasser1/advanced-trackpad/releases/latest">Download</a></header>
+
+<main id="top">
+<section class="hero">
+  <h1>Put the edges<br>to work</h1>
+  <p>Slide the sides of your touchpad for volume, brightness and more. Then make every edge, corner and finger your own.</p>
+  <a class="btn" href="https://github.com/abanoubnasser1/advanced-trackpad/releases/latest">Download for Windows</a>
+  <p class="fine">Free. Windows 10 or 11.</p>
+  <div class="bigpad" id="bigpad"><canvas aria-hidden="true"></canvas><i class="lit l"></i><i class="lit r"></i><i class="lit t"></i><i class="lit b"></i>
+    <div class="hud glass" aria-hidden="true"><span class="ic"></span><div><p><span>Volume</span><b>60%</b></p><i><u></u></i></div></div>
+    <span class="tip">Drag along an edge</span></div>
+</section>
+
+<section class="scene" id="edges" aria-label="Four edges, four controls"><div class="stick">
+  <div class="copy">
+    <article class="on"><h2>Volume</h2><h3>Slide the right edge</h3><p>Up is louder. It follows your finger instead of jumping in steps, so quiet can be exactly as quiet as you want.</p></article>
+    <article><h2>Brightness</h2><h3>Slide the left edge</h3><p>The screen dims and brightens as you move. No reaching for a function key in the dark.</p></article>
+    <article><h2>Seek</h2><h3>Slide the top edge</h3><p>Run forward and back through a video. Missed a line? A short slide brings it back.</p></article>
+    <article><h2>Skip</h2><h3>Swipe the bottom edge</h3><p>Right for the next song, left for the last one. It skips once per swipe, however far you go.</p></article>
+    <div class="steps" role="tablist" aria-label="Edges"><button>Volume</button><button>Brightness</button><button>Seek</button><button>Skip</button></div>
+  </div>
+  <div class="laptop" aria-hidden="true">
+    <div class="screen"><div class="wall"></div><div class="player glass"><div class="film"></div><div class="track"><u></u></div></div><div class="song glass"><i></i><p><b>Track 07</b><br>Artist</p></div><div class="dimmer"></div>
+      <div class="hud glass"><span class="ic"></span><div><p><span>Volume</span><b>60%</b></p><i><u></u></i></div></div></div>
+    <div class="deck"><div class="keys"></div><div class="minipad"><i class="lit l"></i><i class="lit r"></i><i class="lit t"></i><i class="lit b"></i><span class="dot"></span></div></div>
+  </div>
+</div></section>
+
+<section class="whole" id="corners">
+  <div class="bento">
+    <button class="cell c glass" data-toast="Task View">Task View<small>Double-tap</small></button>
+    <div class="cell h glass"><label for="s-top">Seek</label><input id="s-top" type="range" value="38"></div>
+    <button class="cell c glass" data-toast="Sound muted">Mute<small>Double-tap</small></button>
+    <div class="cell v glass"><label for="s-left">Brightness</label><input id="s-left" type="range" value="64" class="vert"><output>64</output></div>
+    <div class="cell mid"><h2>Four sides to slide.<br>Four corners to tap.</h2><p>Thirteen ready controls for the edges, and more than forty actions for the corners. Tap, double-tap and hold can each do something different.</p><a class="btn" href="https://github.com/abanoubnasser1/advanced-trackpad/releases/latest">Download for Windows</a><p class="fine">Drag the edges of this box. Double-click a corner.</p></div>
+    <div class="cell v glass"><label for="s-right">Volume</label><input id="s-right" type="range" value="48" class="vert"><output>48</output></div>
+    <button class="cell c glass" data-toast="PC locked">Lock<small>Double-tap</small></button>
+    <div class="cell h glass"><label for="s-bottom">Skip tracks</label><input id="s-bottom" type="range" value="50" class="spring"></div>
+    <button class="cell c glass" data-toast="Anything you like">Yours<small>Tap, double or hold</small></button>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><p></p><p></p></div>
+
+<section class="feel" id="feel"><h2>Small things your<br>hands will notice</h2>
+  <ul>
+    <li><h3>Fine control</h3><p>Hold Shift while you slide and everything moves four times finer.</p><span class="demo keys2"><kbd>Shift</kbd></span></li>
+    <li><h3>The pointer stays put</h3><p>Slide an edge and the cursor waits exactly where you left it.</p><span class="demo ptr"><svg viewBox="0 0 24 24"><path d="M5 3v16l4.5-4 2.8 6 2.6-1.2-2.8-5.8H18z"/></svg></span></li>
+    <li><h3>Edges in millimetres</h3><p>Make each edge as thin as 2 mm or as wide as 25. They don't have to match.</p><span class="demo wid"></span></li>
+    <li><h3>Layers</h3><p>Hold Ctrl, Alt or Shift and the same edges become a second set of controls.</p><span class="demo keys2"><kbd>Ctrl</kbd><kbd>Alt</kbd></span></li>
+    <li><h3>A setup for each app</h3><p>Zoom in Photoshop, switch tabs in Chrome, nothing at all in games.</p><span class="demo apps"><i>Ps</i><i>Ch</i><i>Off</i></span></li>
+    <li><h3>Several steps in one tap</h3><p>Open an app, wait, press a shortcut, type a line. One corner runs the lot.</p><span class="demo dots"><i></i><i></i><i></i><i></i></span></li>
+  </ul>
+  <p class="also">Also in there: three, four and five finger taps and swipes, PowerShell commands, settings you can move between PCs, and English and Arabic.</p>
+</section>
+
+<section class="panel" id="app"><h2>The whole thing,<br>running right here</h2><p>This is the app's real window. Pick an edge, change what it does, try the Arabic.</p>
+  <div class="frame"><div class="fit"></div></div></section>
+
+<section class="free"><h2>Free.</h2><div><p>Every feature. No account, no trial, nothing to unlock.</p><a class="btn" href="https://github.com/abanoubnasser1/advanced-trackpad/releases/latest">Download for Windows</a><p class="fine">Windows 10 or 11, 64-bit, with a Precision Touchpad.</p></div></section>
+
+<section class="log"><div><h2>1.0</h2><p class="fine">December 2026</p></div><ul>
+  <li>Volume on the right edge, brightness on the left, seeking on top and tracks on the bottom.</li>
+  <li>Taps, double-taps and holds on all four corners.</li><li>Three, four and five finger taps and swipes.</li>
+  <li>Layers with Ctrl, Alt and Shift, and separate settings for each app.</li><li>Shortcuts, programs, websites, PowerShell, typed text and multi-step actions.</li><li>An overlay you can move, resize and recolor.</li></ul></section>
+
+<section class="faq" id="faq"><h2>Questions</h2><div>
+  <details><summary>Which laptops does it work on?</summary><p>I built it for my Dell Precision 5550. It should work on any Windows 10 or 11 laptop whose touchpad is a Precision Touchpad, which covers most made in the last several years. The app tells you if yours isn't one.</p></details>
+  <details><summary>Will normal clicks near the edge still work?</summary><p>Yes. Only a slide that starts inside the edge strip counts. If you still set one off by accident, make the strip thinner or raise the distance a finger has to travel first. A corner with a tap action does keep that tap for itself.</p></details>
+  <details><summary>Can it control the keyboard backlight?</summary><p>Not yet. Windows has no standard way for a program to set it on a Dell.</p></details>
+  <details><summary>What about Windows' own three-finger gestures?</summary><p>Windows runs its own on three and four fingers. Set them to Nothing in Windows Settings before you give those fingers a job here. The app has a button that takes you there.</p></details>
+  <details><summary>Why does Windows warn me about the installer?</summary><p>It isn't code-signed, because a certificate costs money every year. The source is on GitHub, and the installer is built there from that source.</p></details>
+  <details><summary>Does it send anything?</summary><p>No. Your settings stay in a file on your PC.</p></details>
+</div></section>
+
+<section class="more"><h2>More programs I built</h2>
+  <a href="/bob"><h3>Bob &amp; Noga</h3><p>A pixel-art assistant who lives on your desktop.</p></a>
+  <a href="/km"><h3>KM</h3><p>One mouse and keyboard for two PCs.</p></a>
+  <a href="/stay-here"><h3>Stay Here</h3><p>Your iPhone on your PC screen, at its real size.</p></a></section>
+</main>
+<footer><div><p>Made by <a href="/">Abanoub Nasser</a></p><p><a href="https://github.com/abanoubnasser1/advanced-trackpad">Source on GitHub</a> <a href="/tools">All tools</a> <a href="/contact">Contact</a></p></div><p class="word" aria-hidden="true">Trackpad</p></footer>
+<div id="toast" class="glass" role="status"></div>
+<script src="/advanced-trackpad/page.js"></script>
+<script src="/tool-analytics.js"></script>
+</body>
+</html>

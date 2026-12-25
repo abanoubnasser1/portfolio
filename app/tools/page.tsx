@@ -6,7 +6,7 @@ import ToolList from "@/components/tools/ToolList";
 export const metadata: Metadata = {
   title: "Free Windows Tools",
   description:
-    "Free Windows programs by Abanoub Nasser: Bob & Noga, a pixel-art desktop assistant, KM, one mouse and keyboard for two PCs, and Stay Here, your iPhone on your PC screen at its real size.",
+    "Free Windows programs by Abanoub Nasser: Bob & Noga, a pixel-art desktop assistant, KM, one mouse and keyboard for two PCs, Stay Here, your iPhone on your PC screen at its real size, and Advanced Trackpad, controls on the edges of your touchpad.",
   alternates: { canonical: "/tools" },
   openGraph: { title: "Free Windows Tools | Abanoub Nasser", url: "/tools", type: "website", images: shareImages },
 };

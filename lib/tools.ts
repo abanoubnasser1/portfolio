@@ -84,6 +84,31 @@ export const tools: Tool[] = [
       height: 712,
     },
   },
+  {
+    slug: "advanced-trackpad",
+    name: "Advanced Trackpad",
+    tagline: "Your touchpad's edges and corners, put to work",
+    description:
+      "Slide the right edge of your touchpad for volume, the left for brightness, the top to seek and the bottom to skip a track. Then change any of it: every edge, corner and finger can do something else, and something different in each app.",
+    features: [
+      "13 controls for the edges, or your own action in each direction",
+      "Tap, double-tap and hold on every corner",
+      "Three, four and five finger taps and swipes",
+      "Separate settings for each app, and layers with Ctrl, Alt and Shift",
+      "Shortcuts, programs, PowerShell and multi-step actions",
+    ],
+    requirements: "Windows 10 or 11, 64-bit, with a Precision Touchpad. The interface is in English and Arabic.",
+    note: "The installer isn't code-signed, so Windows may show a SmartScreen warning.",
+    repo: "abanoubnasser1/advanced-trackpad",
+    asset: /^Advanced-Trackpad-Setup-.*\.exe$/,
+    icon: "/tools/advanced-trackpad.png",
+    image: {
+      src: "/tools/advanced-trackpad-app.png",
+      alt: "Advanced Trackpad's settings window with a glowing map of the touchpad and controls for its right edge",
+      width: 1120,
+      height: 720,
+    },
+  },
 ];
 
 export type Release = { version: string; size?: string; url: string };
